@@ -1,78 +1,78 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description"
-        content="Dev Kumar Chaubey — Learner & Programmer, Problem Solver. Portfolio: web, games, and projects." />
+    <meta name="description" content="Dev Kumar Chaubey — Learner & Programmer, Problem Solver." />
     <title>Dev Kumar Chaubey — Portfolio</title>
-
     <meta name="theme-color" content="#0f1217" />
     <link rel="icon" href="pic.jpg" />
 
-    <!-- Google Fonts Inter -->
+    <!-- Google Font Inter (Professional Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 
     <style>
-        /* ====== Global / theme ====== */
+        /* ====== GLOBAL THEME (NEON VIBE) ====== */
         :root {
-            --bg: #0f1217;
-            --bg-alt: #131821;
+            --bg: #0a0c10;
+            --bg-alt: #11161b;
             --text: #e6eaf2;
             --muted: #aeb7c2;
-            --primary: #6ea8fe;
+            --primary: #00e5ff;
+            --primary-dim: rgba(0, 229, 255, 0.2);
             --accent: #ffd27a;
-            --card: #11161b;
+            --card: #131821;
             --glass: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.06);
-            --radius: 14px;
-            --shadow: 0 12px 30px rgba(2, 8, 23, 0.6);
+            --border: rgba(0, 229, 255, 0.15);
+            --radius: 16px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
             --container: 1100px;
             --base-font: 16px;
         }
 
         body.light {
-            --bg: #f7f8fb;
+            --bg: #f4f6fc;
             --bg-alt: #ffffff;
             --text: #0c1320;
-            --muted: #5a6772;
+            --muted: #4a5768;
+            --primary: #0088cc;
+            --primary-dim: rgba(0, 136, 204, 0.15);
+            --accent: #e6a800;
             --card: #ffffff;
-            --glass: rgba(2, 6, 23, 0.03);
-            --border: rgba(2, 6, 23, 0.06);
-            --shadow: 0 10px 25px rgba(12, 19, 32, 0.06);
+            --glass: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 136, 204, 0.2);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
         }
 
         *,
         *::before,
         *::after {
-            box-sizing: border-box
+            box-sizing: border-box;
         }
 
         html {
             scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
             font-size: var(--base-font);
-            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
         }
 
         body {
             margin: 0;
-            background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+            background: var(--bg);
             color: var(--text);
-            -webkit-font-smoothing: antialiased;
             line-height: 1.5;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: var(--container);
             margin: 0 auto;
-            padding: 28px 18px;
+            padding: 30px 20px;
             flex: 1;
         }
 
@@ -96,15 +96,18 @@
             position: sticky;
             top: 0;
             z-index: 120;
-            backdrop-filter: blur(6px) saturate(110%);
-            background: linear-gradient(180deg, rgba(10, 13, 18, 0.6), rgba(10, 13, 18, 0.4));
+            backdrop-filter: blur(12px) saturate(120%);
+            background: rgba(10, 12, 16, 0.7);
             border-bottom: 1px solid var(--border);
+        }
+        body.light .site-header {
+            background: rgba(244, 246, 252, 0.8);
         }
 
         .nav {
             max-width: var(--container);
             margin: 0 auto;
-            padding: 12px 16px;
+            padding: 12px 20px;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -112,10 +115,10 @@
 
         .brand {
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             color: var(--text);
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
 
         .brand-badge {
@@ -123,10 +126,10 @@
             margin-left: 8px;
             background: linear-gradient(90deg, var(--primary), var(--accent));
             color: #071023;
-            padding: 6px 8px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.7rem;
         }
 
         .menu-toggle {
@@ -134,23 +137,21 @@
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px;
-            border-radius: 10px;
-            font-size: 16px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 1.2rem;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
             cursor: pointer;
+            transition: 0.2s;
         }
-
-        .menu-toggle:focus {
-            outline: 3px solid var(--primary);
-            outline-offset: 2px;
+        .menu-toggle:hover {
+            background: var(--primary-dim);
         }
 
         .nav-list {
             display: none;
-            gap: 12px;
+            gap: 8px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -159,26 +160,30 @@
         .nav-list.is-open {
             display: flex;
             flex-direction: column;
-            padding: 12px;
-            background: var(--glass);
-            border-radius: 12px;
-            margin-top: 10px;
+            padding: 16px;
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-top: 12px;
             border: 1px solid var(--border);
             width: 100%;
+            position: absolute;
             left: 0;
-            right: 0;
+            top: 60px;
+            box-shadow: var(--shadow);
+            z-index: 100;
         }
 
         .nav-list a {
             color: var(--text);
             text-decoration: none;
-            padding: 8px 10px;
+            padding: 8px 12px;
             border-radius: 8px;
-            display: inline-block;
+            font-weight: 600;
+            transition: 0.2s;
         }
-
-        .nav-list a:focus {
-            outline: 2px solid var(--primary);
+        .nav-list a:hover {
+            background: var(--primary-dim);
+            color: var(--primary);
         }
 
         @media(min-width:768px) {
@@ -187,252 +192,230 @@
             }
             .nav-list {
                 display: flex;
+                flex-direction: row;
                 align-items: center;
                 margin-left: auto;
-                flex-direction: row;
                 background: transparent;
                 border: 0;
                 padding: 0;
+                position: static;
+                width: auto;
+                box-shadow: none;
+            }
+            .nav-list.is-open {
+                position: static;
+                flex-direction: row;
+                padding: 0;
+                margin: 0;
+                border: 0;
+                background: transparent;
             }
             .nav-list a {
-                padding: 8px 12px;
+                padding: 8px 14px;
             }
         }
 
-        /* ====== SECTIONS & HEADINGS ====== */
-        section {
-            margin-top: 60px;
-        }
-
-        h2 {
-            font-size: 2rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-block;
-        }
-
-        p.lead {
-            color: var(--muted);
-            margin: 0 0 12px;
-            font-size: 1.1rem;
-        }
-
+        /* ====== BUTTONS ====== */
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
-            border-radius: 10px;
+            padding: 10px 20px;
+            border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             border: 1px solid transparent;
             cursor: pointer;
             transition: 0.3s ease;
         }
-
         .btn-primary {
             background: linear-gradient(90deg, var(--primary), var(--accent));
             color: #071023;
+            box-shadow: 0 0 20px var(--primary-dim);
         }
-
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--primary);
+        }
         .btn-outline {
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text);
         }
-
         .btn-outline:hover {
-            background: var(--glass);
+            background: var(--primary-dim);
             border-color: var(--primary);
         }
 
-        /* ====== HERO SECTION (MERGED) ====== */
+        /* ====== HEADINGS ====== */
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        section {
+            margin-top: 60px;
+        }
+
+        /* ====== HERO (NEON) ====== */
         .hero {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 40px;
             flex-wrap: wrap;
-            padding: 20px;
-            background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+            padding: 30px 20px;
+            background: var(--card);
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: 0 0 40px var(--primary-dim);
         }
 
         .photo-wrap {
             position: relative;
-            width: 240px;
-            height: 240px;
+            width: 220px;
+            height: 220px;
             flex-shrink: 0;
         }
-
         .neon-ring {
             position: absolute;
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 255, 255, 0.8), rgba(0, 128, 255, 0.4), transparent 70%);
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.8), rgba(0, 136, 255, 0.4), transparent 70%);
             filter: blur(30px);
             z-index: 0;
             animation: pulse 3s infinite ease-in-out;
         }
-
         @keyframes pulse {
             0%,
             100% {
                 transform: scale(1);
+                opacity: 0.8;
             }
             50% {
-                transform: scale(1.16);
+                transform: scale(1.2);
+                opacity: 1;
             }
         }
-
         .profile-photo {
             position: relative;
-            width: 240px;
-            height: 240px;
+            width: 220px;
+            height: 220px;
             object-fit: cover;
             border-radius: 50%;
             border: 4px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 35px rgba(0, 255, 255, 0.25);
-            transition: 0.35s ease;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
             z-index: 1;
+            transition: 0.3s;
         }
-
         .profile-photo:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 45px rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 50px var(--primary);
         }
 
         .hero-content {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            max-width: 600px;
+            gap: 10px;
+            max-width: 550px;
             text-align: left;
         }
-
         .hero-content .big-name {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
+            margin: 0;
+            line-height: 1.1;
             background: linear-gradient(90deg, var(--primary), var(--accent));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin: 0;
-            line-height: 1.1;
         }
-
         .hero-content .tagline {
             color: var(--muted);
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 600;
             margin: 0;
         }
-
         .hero-actions {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 8px;
-        }
-
-        .hero-meta {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            color: var(--muted);
-            font-weight: 600;
+            margin-top: 6px;
         }
 
         @media (max-width: 768px) {
             .hero {
-                text-align: center;
                 flex-direction: column;
-                padding: 20px 12px;
+                text-align: center;
+                padding: 20px;
+                gap: 20px;
             }
             .hero-content {
                 text-align: center;
                 align-items: center;
             }
             .hero-content .big-name {
-                font-size: 2.2rem;
+                font-size: 2rem;
             }
             .photo-wrap,
             .profile-photo {
-                width: 180px;
-                height: 180px;
+                width: 160px;
+                height: 160px;
             }
-            .neon-ring {
-                width: 100%;
-                height: 100%;
+        }
+        @media (max-width: 480px) {
+            .hero-content .big-name {
+                font-size: 1.6rem;
+            }
+            .photo-wrap,
+            .profile-photo {
+                width: 130px;
+                height: 130px;
             }
         }
 
         /* ====== ABOUT ====== */
         .about-section {
             background: var(--card);
-            padding: 30px 24px;
+            padding: 24px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
+        }
+        .about-section .lead {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 0;
         }
 
-        /* ====== SKILLS ====== */
+        /* ====== SKILLS (NO PROGRESS BARS) ====== */
         .pill-grid {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
         }
-
         .pill {
-            padding: 8px 14px;
-            border-radius: 999px;
+            padding: 8px 18px;
+            border-radius: 50px;
             background: var(--card);
             border: 1px solid var(--border);
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .skill-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .skill-name {
             font-weight: 700;
-            color: var(--muted);
-            font-size: 0.95rem;
-            min-width: 110px;
+            color: var(--text);
+            box-shadow: 0 0 10px var(--primary-dim);
+            transition: 0.2s;
+        }
+        .pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary);
         }
 
-        .progress {
-            height: 12px;
-            background: var(--bg-alt);
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            overflow: hidden;
-            flex: 1;
-        }
-
-        .progress>i {
-            display: block;
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            width: 0;
-            transition: width 900ms cubic-bezier(.2, .9, .2, 1);
-        }
-
-        /* ====== EXTRA SKILLS (FIXED DESIGN) ====== */
+        /* ====== EXTRA SKILLS (PROFESSIONAL NEON CARDS) ====== */
         .extra-skills {
             display: flex;
             flex-wrap: wrap;
@@ -440,74 +423,69 @@
             margin-top: 12px;
             justify-content: center;
         }
-
         .skill-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 18px;
+            padding: 12px 20px;
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            font-weight: 600;
+            border-radius: var(--radius);
+            font-weight: 700;
             color: var(--text);
-            box-shadow: var(--shadow);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.05);
             flex: 0 1 auto;
-            gap: 12px;
-            transition: 0.2s;
+            gap: 16px;
+            transition: 0.3s;
         }
-
         .skill-card:hover {
             transform: translateY(-4px);
             border-color: var(--primary);
+            box-shadow: 0 0 25px var(--primary-dim);
         }
-
-        .skill-title {
-            font-size: 0.95rem;
-        }
-
         .view-btn {
-            background: var(--bg-alt);
+            background: transparent;
             border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 8px;
-            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 50px;
+            color: var(--primary);
             cursor: pointer;
             font-weight: 700;
             transition: 0.2s;
         }
-
         .view-btn:hover {
             background: var(--primary);
-            color: #071023;
+            color: #000;
+            border-color: var(--primary);
         }
 
         /* ====== PROJECTS ====== */
         .card-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 20px;
         }
-
         @media(min-width:768px) {
             .card-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
         .card {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 24px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
+            transition: 0.3s;
         }
-
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
         .card h3 {
             margin: 0 0 8px;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
         }
-
         .card p {
             margin: 0 0 16px;
             color: var(--muted);
@@ -520,65 +498,53 @@
             padding: 30px;
             border-radius: var(--radius);
             text-align: center;
-            box-shadow: var(--shadow);
+            box-shadow: 0 0 30px var(--primary-dim);
         }
-
-        .cert-text {
-            color: var(--muted);
-            margin-bottom: 16px;
-        }
-
         .cert-btn {
             display: inline-block;
             background: linear-gradient(90deg, var(--primary), var(--accent));
             color: #000;
-            padding: 12px 24px;
-            border-radius: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
             font-weight: 800;
             text-decoration: none;
             transition: 0.3s;
         }
-
         .cert-btn:hover {
-            transform: scale(1.05);
+            transform: scale(1.06);
+            box-shadow: 0 0 30px var(--primary);
         }
 
-        /* ====== EDUCATION (CLEAN THEME) ====== */
-        .edu-table-wrapper {
-            margin-top: 12px;
+        /* ====== EDUCATION (CLEAN NEON TABLE) ====== */
+        .edu-wrapper {
             overflow: auto;
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
             background: var(--card);
+            box-shadow: var(--shadow);
         }
-
         .edu-table {
             width: 100%;
             border-collapse: collapse;
             color: var(--text);
         }
-
         .edu-table th,
         .edu-table td {
+            padding: 14px 16px;
             border-bottom: 1px solid var(--border);
-            padding: 14px 12px;
             text-align: left;
         }
-
         .edu-table th {
             background: var(--bg-alt);
-            color: var(--text);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            border-bottom: 2px solid var(--border);
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
         }
-
         .edu-table tr:last-child td {
             border-bottom: 0;
         }
-
         .edu-table tr:hover {
             background: var(--glass);
         }
@@ -589,33 +555,29 @@
             gap: 16px;
             grid-template-columns: 1fr;
         }
-
         @media(min-width:700px) {
             .achievements-grid {
                 grid-template-columns: 1fr 1fr;
             }
         }
-
         .ach-card {
             background: var(--card);
             border: 1px solid var(--border);
-            padding: 16px;
+            padding: 20px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            transition: 0.25s;
+            transition: 0.3s;
         }
-
         .ach-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             border-color: var(--primary);
         }
-
         .ach-btn {
             display: inline-block;
-            padding: 8px 14px;
+            padding: 8px 16px;
             background: linear-gradient(90deg, var(--primary), var(--accent));
             color: #000;
-            border-radius: 8px;
+            border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             margin-top: 6px;
@@ -628,97 +590,95 @@
             display: grid;
             gap: 12px;
         }
-
         #hobbies .card {
             background: var(--card);
-            padding: 14px 18px;
+            padding: 14px 20px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
             transition: 0.2s;
         }
-
         #hobbies .card:hover {
+            border-color: var(--accent);
             background: var(--glass);
-            border-color: var(--primary);
         }
 
         /* ====== CONTACT ====== */
         .contact-grid {
             display: grid;
-            gap: 16px;
+            gap: 20px;
             grid-template-columns: 1fr;
         }
-
-        @media(min-width:640px) {
+        @media(min-width:768px) {
             .contact-grid {
                 grid-template-columns: 1fr 1fr;
             }
         }
-
         .contact-card {
-            padding: 20px;
+            padding: 24px;
             border-radius: var(--radius);
             background: var(--card);
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
         }
-
         #contact label {
             display: block;
             font-weight: 700;
             margin-bottom: 6px;
+            color: var(--muted);
         }
-
         #contact input,
         #contact textarea {
             width: 100%;
             padding: 12px;
             border-radius: 8px;
             border: 1px solid var(--border);
-            background: var(--bg-alt);
+            background: var(--bg);
             color: var(--text);
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             font-size: 1rem;
         }
-
         #contact input:focus,
         #contact textarea:focus {
             outline: 2px solid var(--primary);
             border-color: transparent;
+            box-shadow: 0 0 15px var(--primary-dim);
         }
 
+        /* Admin Toggle */
         .admin-toggle-btn {
             margin-top: 12px;
             background: transparent;
             border: 1px solid var(--border);
             color: var(--muted);
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 8px;
             cursor: pointer;
+            font-weight: 600;
         }
-
+        .admin-toggle-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
         .admin-panel {
             display: none;
             margin-top: 16px;
-            background: var(--bg-alt);
+            background: var(--bg);
             padding: 12px;
             border-radius: var(--radius);
+            border: 1px solid var(--border);
             overflow: auto;
         }
-
         .admin-panel.open {
             display: block;
         }
-
         .admin-panel table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
         }
-
         .admin-panel th,
         .admin-panel td {
-            padding: 8px 10px;
+            padding: 8px 12px;
             border-bottom: 1px solid var(--border);
             text-align: left;
         }
@@ -730,28 +690,29 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(2, 6, 20, 0.7);
+            background: rgba(2, 6, 20, 0.8);
+            backdrop-filter: blur(6px);
             z-index: 200;
             opacity: 0;
             pointer-events: none;
-            transition: opacity .25s ease;
+            transition: opacity 0.3s ease;
         }
-
         .modal.open {
             opacity: 1;
             pointer-events: all;
         }
-
         .modal-card {
             width: min(900px, 95%);
             background: var(--card);
-            padding: 24px;
+            padding: 30px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
             position: relative;
-            box-shadow: var(--shadow);
+            box-shadow: 0 0 60px var(--primary-dim);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
         }
-
         .modal-close {
             position: absolute;
             right: 16px;
@@ -759,21 +720,21 @@
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 12px;
-            border-radius: 10px;
+            padding: 6px 12px;
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 1.2rem;
         }
-
         .modal-close:hover {
             background: var(--glass);
         }
-
         #pdfViewer {
             width: 100%;
             height: 60vh;
             border: none;
             border-radius: 8px;
             background: #fff;
+            margin-top: 10px;
         }
 
         /* ====== FOOTER ====== */
@@ -785,22 +746,27 @@
             margin-top: 40px;
         }
 
-        /* ====== MOBILE ====== */
+        /* ====== RESPONSIVE TWEAKS ====== */
         @media (max-width: 720px) {
             :root {
-                --base-font: 17px;
+                --base-font: 15px;
             }
             .container {
-                padding: 18px 12px;
+                padding: 20px 14px;
+            }
+            h2 {
+                font-size: 1.5rem;
             }
         }
-
         @media (max-width: 420px) {
             :root {
-                --base-font: 18px;
+                --base-font: 14px;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.9rem;
             }
         }
-
         @media(prefers-reduced-motion:reduce) {
             * {
                 animation: none !important;
@@ -812,19 +778,16 @@
         }
     </style>
 </head>
-
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ====== HEADER ====== -->
+    <!-- HEADER -->
     <header class="site-header" role="banner">
         <nav class="nav" aria-label="Primary navigation">
             <a class="brand" href="#hero">DKC<span class="brand-badge">Portfolio</span></a>
-
-            <button id="modeToggle" class="menu-toggle" aria-pressed="false" title="Toggle theme">🌗</button>
+            <button id="modeToggle" class="menu-toggle" aria-pressed="false">🌗</button>
             <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="navList">☰</button>
-
             <ul id="navList" class="nav-list" role="menu">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -834,34 +797,31 @@
                 <li><a href="#achievements">Achievements</a></li>
                 <li><a href="#hobbies">Hobbies</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a class="btn btn-outline" href="Resume.pdf" download style="padding:6px 12px;">Resume</a></li>
+                <li><a class="btn btn-outline" href="Resume.pdf" download style="padding:6px 14px;font-size:0.9rem;">Resume</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- ====== MAIN ====== -->
+    <!-- MAIN -->
     <main id="main" class="container" role="main">
 
-        <!-- Hero Section (Merged) -->
+        <!-- HERO -->
         <section id="hero" class="hero">
             <div class="photo-wrap">
                 <div class="neon-ring"></div>
-                <img src="pic.jpg" alt="Profile photo of Dev Kumar Chaubey" class="profile-photo" width="240" height="240" />
+                <img src="pic.jpg" alt="Dev Kumar Chaubey" class="profile-photo" width="220" height="220" />
             </div>
             <div class="hero-content">
                 <h1 class="big-name">Dev Kumar Chaubey</h1>
                 <p class="tagline">Learner &bull; Programmer &bull; Problem Solver</p>
-                <div class="hero-meta">
-                    <span>📍 Hyderabad, India</span>
-                </div>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="Resume.pdf" download>📄 Download Resume</a>
-                    <a class="btn btn-outline" href="#contact">📞 Contact Me</a>
+                    <a class="btn btn-primary" href="Resume.pdf" download>📄 Resume</a>
+                    <a class="btn btn-outline" href="#contact">📞 Contact</a>
                 </div>
             </div>
         </section>
 
-        <!-- About -->
+        <!-- ABOUT -->
         <section id="about" class="about-section">
             <h2>About Me</h2>
             <p class="lead">
@@ -871,7 +831,7 @@
             </p>
         </section>
 
-        <!-- Skills -->
+        <!-- SKILLS (NO BARS) -->
         <section id="skills">
             <h2>Skills</h2>
             <div class="pill-grid">
@@ -885,29 +845,6 @@
                 <span class="pill">PHP</span>
                 <span class="pill">MySQL</span>
                 <span class="pill">XAMPP</span>
-            </div>
-
-            <div style="max-width:760px;">
-                <div class="skill-row">
-                    <div class="skill-name">C</div>
-                    <div class="progress"><i data-width="80%"></i></div>
-                </div>
-                <div class="skill-row">
-                    <div class="skill-name">HTML & CSS & JS</div>
-                    <div class="progress"><i data-width="78%"></i></div>
-                </div>
-                <div class="skill-row">
-                    <div class="skill-name">PHP & MySQL</div>
-                    <div class="progress"><i data-width="78%"></i></div>
-                </div>
-                <div class="skill-row">
-                    <div class="skill-name">Python</div>
-                    <div class="progress"><i data-width="50%"></i></div>
-                </div>
-                <div class="skill-row">
-                    <div class="skill-name">DSA</div>
-                    <div class="progress"><i data-width="45%"></i></div>
-                </div>
             </div>
 
             <div style="margin-top:24px;">
@@ -925,136 +862,97 @@
             </div>
         </section>
 
-        <!-- Projects -->
+        <!-- PROJECTS -->
         <section id="projects">
             <h2>Projects</h2>
             <div class="card-grid">
                 <article class="card">
                     <h3>Shiksha & Sanskriti</h3>
-                    <p>Unified student-teacher platform with attendance, study materials, and cultural showcase.</p>
+                    <p>Student-teacher platform with attendance, materials & cultural showcase.</p>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <a class="btn btn-primary" href="https://github.com/devkumar/shiksha-sanskriti" target="_blank">GitHub</a>
-                        <a class="btn btn-outline" href="https://youtu.be/9FIFrBfmIsI?si=WSYpvYClsUiur4Td" target="_blank">Video</a>
+                        <a class="btn btn-outline" href="https://youtu.be/9FIFrBfmIsI" target="_blank">Video</a>
                     </div>
                 </article>
                 <article class="card">
                     <h3>Snake Game</h3>
-                    <p>Classic snake game built with Python. Focus on clean logic and score tracking.</p>
+                    <p>Classic Python snake game with score tracking.</p>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <a class="btn btn-primary" href="https://github.com/vash57/Snake-Game/blob/main/snakegamee.py" target="_blank">GitHub</a>
                         <a class="btn btn-outline" href="https://replit.com/@chaubeydev55/Snake-Game" target="_blank">Demo</a>
                     </div>
                 </article>
                 <article class="card">
-                    <h3>Gamified Environmental Education</h3>
-                    <p>Interactive modules, points & badges to encourage eco-friendly habits.</p>
+                    <h3>Gamified Environmental Ed.</h3>
+                    <p>Interactive modules & badges to promote eco-friendly habits.</p>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <a class="btn btn-primary" href="https://github.com/devkumar/snake-game" target="_blank">GitHub</a>
-                        <a class="btn btn-outline" href="https://youtu.be/8ggnLosqMQA?si=JliM4wxvhLZsxw9d" target="_blank">Video</a>
+                        <a class="btn btn-outline" href="https://youtu.be/8ggnLosqMQA" target="_blank">Video</a>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- Certificates -->
+        <!-- CERTIFICATES -->
         <section id="certificates">
             <h2>Certificates</h2>
             <div class="cert-box">
                 <p class="cert-text">Explore all my verified badges and certifications on Credly.</p>
-                <a href="https://www.credly.com/users/dev-kumar.8fff3e8e" target="_blank" class="cert-btn">🔗 View Certificates on Credly</a>
+                <a href="https://www.credly.com/users/dev-kumar.8fff3e8e" target="_blank" class="cert-btn">🔗 View on Credly</a>
             </div>
         </section>
 
-        <!-- Education -->
+        <!-- EDUCATION -->
         <section id="education">
             <h2>Education</h2>
-            <div class="edu-table-wrapper">
+            <div class="edu-wrapper">
                 <table class="edu-table">
                     <thead>
-                        <tr>
-                            <th>CLASS</th>
-                            <th>BOARD/UNIVERSITY</th>
-                            <th>PASSING YEAR</th>
-                            <th>PERCENTAGE</th>
-                        </tr>
+                        <tr><th>Class</th><th>Board / University</th><th>Year</th><th>Percentage</th></tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>10th/Matric</td>
-                            <td>Utkramit Madhyamik School Harwadanga</td>
-                            <td>2021</td>
-                            <td>89.20%</td>
-                        </tr>
-                        <tr>
-                            <td>12th/Intermediate</td>
-                            <td>Purnea College, Purnia</td>
-                            <td>2023</td>
-                            <td>69%</td>
-                        </tr>
-                        <tr>
-                            <td>B.Tech (CSE)</td>
-                            <td>Siddhartha Institute of Engineering & Technology</td>
-                            <td>Appearing</td>
-                            <td>---</td>
-                        </tr>
+                        <tr><td>10th</td><td>Utkramit Madhyamik School, Harwadanga</td><td>2021</td><td>89.20%</td></tr>
+                        <tr><td>12th</td><td>Purnea College, Purnia</td><td>2023</td><td>69%</td></tr>
+                        <tr><td>B.Tech (CSE)</td><td>Siddhartha Institute of Engg. & Tech.</td><td>Appearing</td><td>---</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Achievements -->
+        <!-- ACHIEVEMENTS -->
         <section id="achievements">
             <h2>Achievements</h2>
             <div class="achievements-grid">
-                <div class="ach-card">
-                    <h3>📄 Paper Presentation — 1st Prize 🏆</h3>
-                    <p>Secured top position at VCET.</p>
-                    <a href="paper.jpg" class="ach-btn" target="_blank">View Certificate</a>
-                </div>
-                <div class="ach-card">
-                    <h3>🖼️ Poster Presentation — 1st Prize 🏆</h3>
-                    <p>Visually engaging poster with strong concept clarity.</p>
-                    <a href="poster.jpg" class="ach-btn" target="_blank">View Certificate</a>
-                </div>
-                <div class="ach-card">
-                    <h3>🚀 Project Expo — 1st Prize 🏆</h3>
-                    <p>Impactful project that stood out among all entries.</p>
-                    <a href="project.jpg" class="ach-btn" target="_blank">View Certificate</a>
-                </div>
-                <div class="ach-card">
-                    <h3>🐞 Code Debugging — 1st Prize 🏆</h3>
-                    <p>Efficiently solved complex bugs.</p>
-                    <a href="code.jpg" class="ach-btn" target="_blank">View Certificate</a>
-                </div>
+                <div class="ach-card"><h3>📄 Paper Presentation — 1st Prize 🏆</h3><p>Top position at VCET.</p><a href="paper.jpg" class="ach-btn" target="_blank">View</a></div>
+                <div class="ach-card"><h3>🖼️ Poster Presentation — 1st Prize 🏆</h3><p>Visually engaging poster.</p><a href="poster.jpg" class="ach-btn" target="_blank">View</a></div>
+                <div class="ach-card"><h3>🚀 Project Expo — 1st Prize 🏆</h3><p>Impactful project stood out.</p><a href="project.jpg" class="ach-btn" target="_blank">View</a></div>
+                <div class="ach-card"><h3>🐞 Code Debugging — 1st Prize 🏆</h3><p>Efficiently solved complex bugs.</p><a href="code.jpg" class="ach-btn" target="_blank">View</a></div>
             </div>
         </section>
 
-        <!-- Hobbies -->
+        <!-- HOBBIES -->
         <section id="hobbies">
             <h2>Hobbies</h2>
             <ul>
-                <li class="card">🏏 Cricket — Enjoy watching and playing matches.</li>
-                <li class="card">🌍 Exploring — Love discovering new places and experiences.</li>
-                <li class="card">🎧 Music — Refreshes my mood, I enjoy all genres.</li>
-                <li class="card">🌿 Nature — Peaceful long walks and staying close to nature.</li>
+                <li class="card">🏏 Cricket — Enjoy watching and playing.</li>
+                <li class="card">🌍 Exploring — Love discovering new places.</li>
+                <li class="card">🎧 Music — Refreshes my mood.</li>
+                <li class="card">🌿 Nature — Peaceful long walks.</li>
             </ul>
         </section>
 
-        <!-- Contact -->
+        <!-- CONTACT -->
         <section id="contact">
             <h2>Contact</h2>
             <div class="contact-grid">
                 <form id="contactForm" class="contact-card">
                     <label for="name">Your Name</label>
                     <input id="name" name="name" type="text" placeholder="Your name" required>
-
                     <label for="email">Your Email</label>
                     <input id="email" name="email" type="email" placeholder="you@domain.com" required>
-
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="4" placeholder="Write a short message..." required></textarea>
-
-                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button type="submit" class="btn btn-primary">Send Message</button>
                         <button type="reset" class="btn btn-outline">Reset</button>
                     </div>
@@ -1065,8 +963,8 @@
                     <p style="color:var(--muted); margin-bottom:8px;">📧 <a href="mailto:chaubeydev55@gmail.com" style="color:var(--text); text-decoration:none;">chaubeydev55@gmail.com</a></p>
                     <p style="color:var(--muted); margin-bottom:8px;">📞 <a href="tel:+919162026605" style="color:var(--text); text-decoration:none;">+91 91620 26605</a></p>
                     <p style="color:var(--muted);">
-                        <a href="https://github.com/vash57" target="_blank" style="color:var(--text); text-decoration:none;">🐙 GitHub</a> &bull;
-                        <a href="https://www.linkedin.com/in/dev-kumar-chaubey-3b52aa297" target="_blank" style="color:var(--text); text-decoration:none;">🔗 LinkedIn</a>
+                        <a href="https://github.com/vash57" target="_blank" style="color:var(--text);">🐙 GitHub</a> &bull;
+                        <a href="https://www.linkedin.com/in/dev-kumar-chaubey-3b52aa297" target="_blank" style="color:var(--text);">🔗 LinkedIn</a>
                     </p>
                     <button id="toggleAdmin" class="admin-toggle-btn">🔒 Show Submissions (Admin)</button>
                     <div id="adminPanel" class="admin-panel">
@@ -1074,14 +972,7 @@
                             <button id="exportCsv" class="btn btn-outline">Export CSV</button>
                             <button id="clearAll" class="btn btn-outline">Delete All</button>
                         </div>
-                        <div id="submissionsWrap">
-                            <table>
-                                <thead>
-                                    <tr><th>#</th><th>Name</th><th>Email</th><th>Message</th><th>When</th><th>Actions</th></tr>
-                                </thead>
-                                <tbody id="submissionsList"></tbody>
-                            </table>
-                        </div>
+                        <div id="submissionsWrap"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Message</th><th>When</th><th>Actions</th></tr></thead><tbody id="submissionsList"></tbody></table></div>
                     </div>
                 </div>
             </div>
@@ -1089,86 +980,49 @@
 
     </main>
 
-    <!-- ====== FOOTER ====== -->
+    <!-- FOOTER -->
     <footer>
         <p>© <span id="year"></span> Dev Kumar Chaubey</p>
     </footer>
 
-    <!-- ====== PDF MODAL ====== -->
+    <!-- PDF MODAL -->
     <div id="pdfModal" class="modal" aria-hidden="true" role="dialog">
         <div class="modal-card">
-            <button id="closePdf" class="modal-close" aria-label="Close PDF">✕</button>
-            <h4 id="pdfTitle" style="margin-top:0;margin-bottom:16px;">Certificate</h4>
-            <div style="display:flex;gap:12px;margin-bottom:12px;">
-                <a id="openNewTab" target="_blank" rel="noopener" class="btn btn-outline" style="padding:6px 14px;">Open in new tab</a>
+            <button id="closePdf" class="modal-close">✕</button>
+            <h4 id="pdfTitle" style="margin:0 0 8px;">Certificate</h4>
+            <div style="display:flex;gap:10px;margin-bottom:10px;">
+                <a id="openNewTab" target="_blank" rel="noopener" class="btn btn-outline" style="padding:6px 14px;">New Tab</a>
                 <a id="downloadPdf" download class="btn btn-primary" style="padding:6px 14px;">Download</a>
             </div>
             <iframe id="pdfViewer" src="" title="Certificate preview"></iframe>
         </div>
     </div>
 
-    <!-- ====== JAVASCRIPT (LOGIC) ====== -->
+    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // --- Theme Toggle ---
+        // Theme Toggle
         const modeToggle = document.getElementById('modeToggle');
-        const prefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
         const savedTheme = localStorage.getItem('theme');
-
         function applyTheme(theme) {
-            if (theme === 'light') {
-                document.body.classList.add('light');
-                modeToggle.textContent = '🌞';
-                modeToggle.setAttribute('aria-pressed', 'true');
-            } else {
-                document.body.classList.remove('light');
-                modeToggle.textContent = '🌗';
-                modeToggle.setAttribute('aria-pressed', 'false');
-            }
+            document.body.classList.toggle('light', theme === 'light');
+            modeToggle.textContent = theme === 'light' ? '🌞' : '🌗';
             localStorage.setItem('theme', theme);
         }
-        applyTheme(savedTheme || (prefersDark ? 'dark' : 'dark'));
+        applyTheme(savedTheme || 'dark');
+        modeToggle.addEventListener('click', () => applyTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
 
-        modeToggle.addEventListener('click', () => {
-            const isLight = document.body.classList.contains('light');
-            applyTheme(isLight ? 'dark' : 'light');
-        });
-
-        // --- Mobile Menu ---
+        // Mobile Menu
         const menuToggle = document.getElementById('menuToggle');
         const navList = document.getElementById('navList');
         menuToggle.addEventListener('click', () => {
             const isOpen = navList.classList.toggle('is-open');
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navList.classList.contains('is-open')) {
-                navList.classList.remove('is-open');
-                menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.focus();
-            }
+            menuToggle.setAttribute('aria-expanded', isOpen);
         });
 
-        // --- Footer Year ---
+        // Footer Year
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // --- Progress Bars (Scroll Animation) ---
-        const progressBars = document.querySelectorAll('.progress > i');
-        if ('IntersectionObserver' in window) {
-            const obs = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target;
-                        el.style.width = el.getAttribute('data-width') || '10%';
-                        obs.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.3 });
-            progressBars.forEach(p => obs.observe(p));
-        } else {
-            progressBars.forEach(p => p.style.width = p.getAttribute('data-width') || '60%');
-        }
-
-        // --- PDF Modal Logic ---
+        // PDF Modal
         const modal = document.getElementById('pdfModal');
         const viewer = document.getElementById('pdfViewer');
         const pdfTitle = document.getElementById('pdfTitle');
@@ -1178,18 +1032,14 @@
 
         document.querySelectorAll('.view-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const pdfUrl = btn.getAttribute('data-pdf');
+                const url = btn.getAttribute('data-pdf');
                 const title = btn.closest('.skill-card')?.querySelector('.skill-title')?.innerText || 'Certificate';
-                if (!pdfUrl) {
-                    alert('Certificate file not found.');
-                    return;
-                }
+                if (!url) return;
                 pdfTitle.innerText = title;
-                viewer.src = pdfUrl;
-                openNewTab.href = pdfUrl;
-                downloadBtn.href = pdfUrl;
+                viewer.src = url;
+                openNewTab.href = url;
+                downloadBtn.href = url;
                 downloadBtn.setAttribute('download', '');
-
                 modal.classList.add('open');
                 modal.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
@@ -1206,7 +1056,7 @@
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-        // --- Contact Form (LocalStorage) ---
+        // Contact Form & Admin
         const FORM_KEY = 'site_contact_submissions_v1';
         const form = document.getElementById('contactForm');
         const listWrap = document.getElementById('submissionsList');
@@ -1220,15 +1070,8 @@
             toggleAdmin.textContent = adminPanel.classList.contains('open') ? '🔒 Hide Submissions' : '🔒 Show Submissions (Admin)';
         });
 
-        function readStorage() { try { return JSON.parse(localStorage.getItem(FORM_KEY)) || []; } catch (e) { return []; } }
-
+        function readStorage() { try { return JSON.parse(localStorage.getItem(FORM_KEY)) || []; } catch(e) { return []; } }
         function writeStorage(arr) { localStorage.setItem(FORM_KEY, JSON.stringify(arr)); }
-
-        function escapeHtml(s) {
-            if (!s) return '';
-            return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-                .replaceAll("'", '&#39;');
-        }
 
         function renderList() {
             const data = readStorage();
@@ -1241,9 +1084,9 @@
                 const i = data.length - idx;
                 html += `<tr data-index="${i-1}">
                     <td>${i}</td>
-                    <td>${escapeHtml(row.name)}</td>
-                    <td><a href="mailto:${escapeHtml(row.email)}" style="color:var(--text);">${escapeHtml(row.email)}</a></td>
-                    <td style="max-width:300px;white-space:pre-wrap;">${escapeHtml(row.message)}</td>
+                    <td>${row.name}</td>
+                    <td>${row.email}</td>
+                    <td style="max-width:200px;white-space:pre-wrap;">${row.message}</td>
                     <td>${new Date(row.ts).toLocaleString()}</td>
                     <td><button data-action="delete" class="btn-outline" style="padding:4px 8px;font-size:0.8rem;">Delete</button></td>
                 </tr>`;
@@ -1257,7 +1100,6 @@
             const email = form.email.value.trim();
             const message = form.message.value.trim();
             if (!name || !email || !message) return;
-
             const submissions = readStorage();
             submissions.push({ name, email, message, ts: Date.now() });
             writeStorage(submissions);
@@ -1265,18 +1107,15 @@
             renderList();
             const btn = form.querySelector('button[type="submit"]');
             btn.textContent = 'Sent ✓';
-            setTimeout(() => btn.textContent = 'Send Message', 1400);
+            setTimeout(() => btn.textContent = 'Send Message', 1500);
         });
 
         listWrap.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-action="delete"]');
             if (!btn) return;
-            const tr = btn.closest('tr');
-            const idx = Number(tr.getAttribute('data-index'));
+            const idx = Number(btn.closest('tr').getAttribute('data-index'));
             const data = readStorage();
-            if (!isNaN(idx)) { data.splice(idx, 1);
-                writeStorage(data);
-                renderList(); }
+            if (!isNaN(idx)) { data.splice(idx, 1); writeStorage(data); renderList(); }
         });
 
         exportBtn.addEventListener('click', () => {
@@ -1288,11 +1127,8 @@
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url;
-            a.download = 'submissions.csv';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            a.href = url; a.download = 'submissions.csv';
+            document.body.appendChild(a); a.click(); a.remove();
             URL.revokeObjectURL(url);
         });
 
@@ -1301,9 +1137,7 @@
             localStorage.removeItem(FORM_KEY);
             renderList();
         });
-
         renderList();
     </script>
-
 </body>
 </html>

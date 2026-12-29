@@ -37,3 +37,9 @@ Then visit http://localhost:8000.
 ## Shell commands
 
 `help` · `about` · `skills` · `projects` · `project 3` · `journey` · `education` · `certs` · `contact` · `resume` · `open skills` · `world` · `clear`
+
+## Certificates and music
+
+- `certs/` holds every certificate as a page image, so each one opens in the in-app viewer (`js/viewer.js`) with zoom, pan, rotate, fit and fullscreen. Nothing opens in a new tab.
+- `js/music.js` synthesises four original ambient tracks with the Web Audio API. There are no audio files, and sound only starts when a visitor presses play.
+- Shell: `certs` lists the certificates, `cert 3` opens one.

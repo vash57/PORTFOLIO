@@ -1,7 +1,6 @@
 // All portfolio content lives here. Edit this file to update the site.
 const GH = 'https://github.com/vash57/';
 const DEV = 'https://dev.to/chaubeydev55/';
-const DRIVE = id => `https://drive.google.com/file/d/${id}/view`;
 
 export const PROFILE = {
   name: 'Dev Kumar Chaubey',
@@ -64,7 +63,7 @@ export const PROJECTS = [
     one: 'Gamified environmental education: learn, take green challenges, earn badges.',
     features: ['Quizzes, green challenges, points, badges and progress tracking', 'Automatic certificate generation', 'Smart India Hackathon internal round runner-up'],
     stack: ['PHP', 'MySQL', 'JavaScript'], demo: 'https://youtu.be/8ggnLosqMQA', demoLabel: 'Demo video',
-    extra: ['Certificate', DRIVE('1wwDPGrnUQ4S_UvVErYFs7VgSCensVjOj')] },
+    extra: ['Certificate', 'sih-ecolearn'] },
   { key: 'phantom', name: 'PHANTOM.exe', track: 'ai', building: 'The haunted tower',
     one: 'An AI developer companion that haunts your terminal and never phones home.',
     features: ['Streams answers from a local Ollama model: explain, debug, review, teach', 'Four personas, a real command system and local JSON memory', 'No account, no telemetry, no cloud keys'],
@@ -97,27 +96,47 @@ export const SKILLS = [
   { group: 'Tools & Cloud', items: [['Git & GitHub', '#e6e9ee'], ['VS Code', '#3f9be0'], ['Google Cloud', '#f0c23a'], ['Oracle Cloud', '#d9543c'], ['Vercel', '#e6e9ee']] },
 ];
 
+// Every certificate, stored as page images in certs/ so it opens inside the site. PDFs were converted page by page.
+const cert = (title, issuer, ...files) => ({ title, issuer, pages: files.map(f => `certs/${f}.jpg`) });
+export const CERTIFICATES = {
+  'pod-project-expo': cert('Project Expo · 1st prize', 'VCET · UDBHAV 2K25', 'pod-project-expo'),
+  'pod-paper-vcet': cert('Paper Presentation · 1st prize', 'VCET · UDBHAV 2K25', 'pod-paper-vcet'),
+  'pod-poster': cert('Poster Presentation · 1st prize', 'VCET · UDBHAV 2K25', 'pod-poster'),
+  'pod-debug-2k25': cert('Code Debugging · 1st prize', 'SIET · Siddhahastha 2K25', 'pod-debug-2k25'),
+  'pod-debug-2k26': cert('Code Debugging · 2nd prize', 'SIET · Siddhahastha 2K26', 'pod-debug-2k26'),
+  'pod-paper-technoera': cert('Paper Presentation · 3rd prize', 'SIIET · Technoera 2K26', 'pod-paper-technoera'),
+  'sih-ecolearn': cert('Smart India Hackathon · internal round runner-up', 'SIET · EcoLearn team', 'sih-ecolearn'),
+  'intern-codsoft': cert('Java Programming Internship', 'CodSoft', 'intern-codsoft'),
+  'intern-prodigy': cert('Generative AI Internship', 'Prodigy InfoTech', 'intern-prodigy'),
+  'oracle-oci': cert('Oracle Cloud Infrastructure 2025 Certified Foundations Associate', 'Oracle University', 'oracle-oci'),
+  'nptel-ds': cert('Data Science using Python', 'NPTEL · Swayam', 'nptel-ds'),
+  'sap-unnati': cert('Code Unnati · AI, ML, Deep Learning, SAP BTP', 'SAP · Edunet Foundation', 'sap-unnati'),
+  'gfg-workshop': cert('Classroom workshop', 'GeeksforGeeks', 'gfg-workshop'),
+  'kyp': cert('Kushal Yuva Program', 'Bihar Skill Development Mission', 'kyp'),
+};
+
 export const PODIUMS = [
-  [1, 'Project Expo', 'VCET · UDBHAV 2K25', 'project.jpg'],
-  [1, 'Paper Presentation', 'VCET · UDBHAV 2K25', 'paper.jpg'],
-  [1, 'Poster Presentation', 'VCET · UDBHAV 2K25', 'poster.jpg'],
-  [1, 'Code Debugging', 'SIET · Siddhahastha 2K25', 'code.jpg'],
-  [2, 'Code Debugging', 'SIET · Siddhahastha 2K26', DRIVE('1Rz6zbLrjxLXeN8x6bMOb9BhNX0kCmNfU')],
-  [3, 'Paper Presentation', 'SIIET · Technoera 2K26', DRIVE('1k2_mGoXNtCh1BOvjxjGCMN-ftrdPMlrJ')],
+  [1, 'Project Expo', 'VCET · UDBHAV 2K25', 'pod-project-expo'],
+  [1, 'Paper Presentation', 'VCET · UDBHAV 2K25', 'pod-paper-vcet'],
+  [1, 'Poster Presentation', 'VCET · UDBHAV 2K25', 'pod-poster'],
+  [1, 'Code Debugging', 'SIET · Siddhahastha 2K25', 'pod-debug-2k25'],
+  [2, 'Code Debugging', 'SIET · Siddhahastha 2K26', 'pod-debug-2k26'],
+  [3, 'Paper Presentation', 'SIIET · Technoera 2K26', 'pod-paper-technoera'],
 ];
 
 export const INTERNSHIPS = [
-  { role: 'Java Programming Intern', org: 'CodSoft', span: '1 month', what: 'Built Java applications using OOP, collections, exception handling and file handling.', cert: DRIVE('1ZPnohb70lWLoxK09IZRL81rELE8EoPcO'), code: GH + 'CODSOFT' },
-  { role: 'Generative AI Intern', org: 'Prodigy InfoTech', span: '1 month', what: 'Worked with LLMs and prompt engineering; built AI-powered prototypes for text and image generation.', cert: DRIVE('1Hr37A4EzEX_BYxpYUOViw4fmgtgKSxVh'), code: GH + 'PRODIGY' },
+  { role: 'Java Programming Intern', org: 'CodSoft', span: '1 month', what: 'Built Java applications using OOP, collections, exception handling and file handling.', cert: 'intern-codsoft', code: GH + 'CODSOFT' },
+  { role: 'Generative AI Intern', org: 'Prodigy InfoTech', span: '1 month', what: 'Worked with LLMs and prompt engineering; built AI-powered prototypes for text and image generation.', cert: 'intern-prodigy', code: GH + 'PRODIGY' },
 ];
 
+// [name, certificate id] or, where there is only an online badge profile, [name, null, url]
 export const CERTS = [
-  ['Google Cloud Arcade Facilitator Program', 'https://www.credly.com/users/dev-kumar.8fff3e8e'],
-  ['Oracle Cloud Infrastructure', DRIVE('1kpV6mTvL9hQg_3J1WHMyYzRcEriWuUBF')],
-  ['NPTEL · Data Science using Python', DRIVE('1pboJg4-xERCjRbdRDk7YDbt2vMJxLnXw')],
-  ['SAP Code Unnati · AI, ML, Deep Learning, SAP BTP', DRIVE('1dfN6vg3dJ4tWwdteQBZwQ6ez4LUv_EOW')],
-  ['GeeksforGeeks Workshop', DRIVE('1dPwYPCHQATOuQTY8qCKbC5VxohbaYQIo')],
-  ['KYP · Kushal Yuva Program', 'KYP_CERTIFICATE.pdf'],
+  ['Oracle Cloud Infrastructure', 'oracle-oci'],
+  ['NPTEL · Data Science using Python', 'nptel-ds'],
+  ['SAP Code Unnati · AI, ML, Deep Learning, SAP BTP', 'sap-unnati'],
+  ['GeeksforGeeks Workshop', 'gfg-workshop'],
+  ['KYP · Kushal Yuva Program', 'kyp'],
+  ['Google Cloud Arcade Facilitator Program', null, 'https://www.credly.com/users/dev-kumar.8fff3e8e'],
 ];
 
 export const EDUCATION = [

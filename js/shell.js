@@ -60,12 +60,20 @@ export function createShell(root, api) {
       line(arg ? `No project matches "${arg}". ` : 'Which one? ', m('Try '), r('projects'), m(' to see the list.'));
     }],
     journey: ['prizes, internships and write-ups', () => {
-      head('Trophy hall'); D.PODIUMS.forEach(([rk, n, e, c]) => line(k('  ' + ['', '1st', '2nd', '3rd'][rk] + '  '), pad(n, 22), m(pad(e, 28)), a('cert', c)));
+      head('Trophy hall'); D.PODIUMS.forEach(([rk, n, e, c]) => line(k('  ' + ['', '1st', '2nd', '3rd'][rk] + '  '), pad(n, 22), m(pad(e, 28)), r('cert ' + c, 'view')));
       gap(); head('Internships'); D.INTERNSHIPS.forEach(i => { line(g('  ' + i.role), ' · ' + i.org + ' ', m('(' + i.span + ')')); line('    ' + i.what); });
       gap(); head('Field notes'); D.NOTES.forEach(([d, t, u]) => line(m('  ' + d + '  '), a(t, u)));
     }],
     education: ['where I studied', () => { head('Education'); D.EDUCATION.forEach(e => { line(k(pad('  ' + e.score, 14)), e.what); line(m('              ' + e.where + ' · ' + e.when)); }); }],
-    certs: ['certifications', () => { head('Certifications'); D.CERTS.forEach(([n, u]) => line('  ', a(n, u))); }],
+    certs: ['every certificate (opens inside DEV.OS)', () => {
+      head('Certificates'); CERT_IDS.forEach((id, i) => line(m(pad('  ' + String(i + 1).padStart(2, '0'), 6)), r('cert ' + (i + 1), D.CERTIFICATES[id].title), m('  ' + D.CERTIFICATES[id].issuer)));
+      gap(); line(m('Open one with '), r('cert 1'), m('. Google Cloud badges live on '), a('Credly', D.CERTS.find(c => !c[1])[2]), m('.'));
+    }],
+    cert: ['open one certificate (cert 3)', arg => {
+      const q = (arg || '').trim().toLowerCase(), n = parseInt(q, 10), id = CERT_IDS[n - 1] || CERT_IDS.find(x => x === q) || (q && CERT_IDS.find(x => D.CERTIFICATES[x].title.toLowerCase().includes(q)));
+      if (!id) return line(q ? `No certificate matches "${arg}". ` : 'Which one? ', m('See the list with '), r('certs'), m('.'));
+      line('Opening ', g(D.CERTIFICATES[id].title), ' …'); api.cert(id);
+    }],
     contact: ['how to reach me', () => {
       head('Contact'); line(k('  email   '), a(D.PROFILE.email, 'mailto:' + D.PROFILE.email)); D.LINKS.forEach(([n, u]) => line(k(pad('  ' + n.toLowerCase(), 10)), a(u, u)));
       line(k('  résumé  '), a(D.PROFILE.resume, D.PROFILE.resume));
@@ -82,7 +90,8 @@ export function createShell(root, api) {
     ls: [null, () => line(['about', 'skills', 'projects', 'journey', 'education', 'certs', 'contact'].map(x => x + '/').join('   '))],
     sudo: [null, () => line(g('Permission granted.'), ' The fastest route to hiring Dev is ', r('contact'), '.')],
   };
-  const ALIAS = { '?': 'help', man: 'help', whois: 'about', bio: 'about', experience: 'journey', wins: 'journey', achievements: 'journey', notes: 'journey', blog: 'journey', school: 'education', edu: 'education', certifications: 'certs', email: 'contact', social: 'contact', links: 'contact', cv: 'resume', goto: 'open', cd: 'open', cat: 'open', exit: 'world', quit: 'world', gui: 'world', visual: 'world', cls: 'clear', work: 'projects', hi: 'about', hello: 'about' };
+  const ALIAS = { '?': 'help', man: 'help', whois: 'about', bio: 'about', experience: 'journey', wins: 'journey', achievements: 'journey', notes: 'journey', blog: 'journey', school: 'education', edu: 'education', certifications: 'certs', certificates: 'certs', certificate: 'cert', view: 'cert', email: 'contact', social: 'contact', links: 'contact', cv: 'resume', goto: 'open', cd: 'open', cat: 'open', exit: 'world', quit: 'world', gui: 'world', visual: 'world', cls: 'clear', work: 'projects', hi: 'about', hello: 'about' };
+  const CERT_IDS = Object.keys(D.CERTIFICATES);
   const names = Object.keys(CMDS);
 
   const lev = (s, t) => { const d = Array.from({ length: s.length + 1 }, (_, i) => [i]); for (let j = 1; j <= t.length; j++) d[0][j] = j; for (let i = 1; i <= s.length; i++) for (let j = 1; j <= t.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (s[i - 1] !== t[j - 1])); return d[s.length][t.length]; };

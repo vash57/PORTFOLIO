@@ -28,6 +28,7 @@
     <span>DEV.OS<i> · Dev Kumar Chaubey</i></span>
   </a>
   <div class="tools">
+  <button id="m-music" class="motion music" type="button" aria-expanded="false" aria-controls="player" title="Music player"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Music</b></button>
   <button id="m-motion" class="motion" type="button" aria-pressed="true" title="Turn animation on or off"><span aria-hidden="true">✦</span><b>Motion on</b></button>
   <div class="mode" role="group" aria-label="How to explore">
     <button id="m-world" type="button" aria-pressed="true">World</button>
@@ -80,10 +81,31 @@
   </div>
 </section>
 
-<dialog id="lb" aria-label="Certificate">
-  <header><span id="lb-title"></span><button id="lb-close" type="button">Close ✕</button></header>
-  <img id="lb-img" alt="">
+<dialog id="viewer" class="viewer" aria-labelledby="v-title">
+  <header>
+    <div class="v-head"><b class="v-title" id="v-title"></b><small class="v-issuer"></small></div>
+    <button class="v-close" type="button">Close ✕</button>
+  </header>
+  <div class="v-stage">
+    <img class="v-img" alt="" draggable="false">
+    <div class="v-status" hidden><p></p><button class="v-retry" type="button" hidden>Try again</button></div>
+  </div>
+  <footer>
+    <div class="v-group"><button class="v-out" type="button" aria-label="Zoom out">−</button><span class="v-zoom" aria-live="polite">100%</span><button class="v-in" type="button" aria-label="Zoom in">+</button></div>
+    <div class="v-group"><button class="v-fit" type="button">Fit</button><button class="v-rot" type="button">Rotate</button><button class="v-full" type="button" aria-pressed="false">Fullscreen</button></div>
+    <div class="v-group v-pager" hidden><button class="v-prev" type="button" aria-label="Previous page">‹</button><span class="v-page">1 / 1</span><button class="v-next" type="button" aria-label="Next page">›</button></div>
+  </footer>
 </dialog>
+
+<section class="player" id="player" aria-label="Music player" hidden>
+  <header><span class="kicker">DEV.OS radio</span><button id="pl-close" type="button" aria-label="Close music player">✕</button></header>
+  <p class="pl-name" id="pl-name" aria-live="polite"></p>
+  <p class="pl-mood" id="pl-mood"></p>
+  <div class="pl-ctl"><button id="pl-prev" type="button" aria-label="Previous track">◀◀</button><button id="pl-play" type="button" class="pl-main" aria-label="Play music">▶</button><button id="pl-next" type="button" aria-label="Next track">▶▶</button></div>
+  <div class="pl-vol"><button id="pl-mute" type="button" aria-pressed="false">Mute</button><input id="pl-vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
+  <ol class="pl-list"></ol>
+  <p class="pl-note">Original ambient music, generated live in your browser.</p>
+</section>
 
 <div class="boot" id="loader" role="status" aria-label="Starting DEV.OS">
   <div class="boot-in">

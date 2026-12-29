@@ -13,6 +13,9 @@ export const el = (tag, props = {}, ...kids) => {
 };
 const ext = (href, text, cls = 'btn') => el('a', { href, class: cls, target: '_blank', rel: 'noopener' }, text, el('span', { class: 'arr', 'aria-hidden': 'true' }, ' ↗'));
 const go = (route, text, cls = 'btn') => el('a', { href: '#' + route, class: cls }, text);
+// main.js plugs the certificate viewer in here
+export const handlers = { cert() {} };
+const view = (id, label = 'View certificate', cls = 'link') => el('button', { class: cls, type: 'button', onclick: e => handlers.cert(id, e.currentTarget) }, label);
 const h3 = t => el('h3', { class: 'sec' }, t);
 
 const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
@@ -49,7 +52,7 @@ const PANELS = {
       D.SKILLS.map(g => [h3(g.group), el('ul', { class: 'inv' }, g.items.map(([n, c]) => el('li', {}, cube(c), el('span', {}, n))))]),
     ],
   }),
-  journey: ({ lightbox }) => ({
+  journey: () => ({
     kicker: 'The monument', title: 'Journey so far',
     body: [
       art('journey'),
@@ -58,10 +61,10 @@ const PANELS = {
       el('ul', { class: 'pods' }, D.PODIUMS.map(([rank, name, event, cert]) => el('li', {},
         cube(['', '#f2c14e', '#cfd3da', '#c98a4b'][rank]),
         el('div', {}, el('b', {}, name), el('small', {}, `${['', '1st', '2nd', '3rd'][rank]} prize · ${event}`)),
-        cert.startsWith('http') ? ext(cert, 'Certificate', 'link') : el('button', { class: 'link', type: 'button', onclick: () => lightbox(cert, `${name} · ${event}`) }, 'View certificate')))),
-      el('p', { class: 'note' }, 'Also: Smart India Hackathon internal round runner-up with EcoLearn. ', ext(D.PROJECTS.find(p => p.key === 'eco').extra[1], 'Certificate', 'link')),
+        view(cert)))),
+      el('p', { class: 'note' }, 'Also: Smart India Hackathon internal round runner-up with EcoLearn. ', view('sih-ecolearn')),
       h3('Internships'),
-      D.INTERNSHIPS.map(i => el('div', { class: 'card' }, el('b', {}, `${i.role} · ${i.org}`), el('small', {}, i.span), el('p', {}, i.what), el('div', { class: 'row' }, ext(i.cert, 'Certificate', 'link'), ext(i.code, 'Code', 'link')))),
+      D.INTERNSHIPS.map(i => el('div', { class: 'card' }, el('b', {}, `${i.role} · ${i.org}`), el('small', {}, i.span), el('p', {}, i.what), el('div', { class: 'row' }, view(i.cert), ext(i.code, 'Code', 'link')))),
       h3('Field notes'),
       el('p', {}, 'I write up what I build on DEV.'),
       el('ul', { class: 'notes' }, D.NOTES.map(([d, t, u]) => el('li', {}, el('time', {}, d), ext(u, t, 'link')))),
@@ -73,7 +76,7 @@ const PANELS = {
       art('education'),
       el('ol', { class: 'time' }, D.EDUCATION.map(e => el('li', {}, el('span', { class: 'score' }, e.score), el('b', {}, e.what), el('small', {}, `${e.where} · ${e.when}`)))),
       h3('Certifications'),
-      el('ul', { class: 'notes' }, D.CERTS.map(([n, u]) => el('li', {}, el('span', {}, n), ext(u, 'View', 'link')))),
+      el('ul', { class: 'notes' }, D.CERTS.map(([n, id, url]) => el('li', {}, el('span', {}, n), id ? view(id) : ext(url, 'Badge profile', 'link')))),
     ],
   }),
   contact: () => {
@@ -109,7 +112,7 @@ export function project(key) {
       h3('Built with'), el('div', { class: 'row' }, p.stack.map(s => el('span', { class: 'tech' }, s))),
       el('div', { class: 'row links' },
         p.demo && ext(p.demo, p.demoLabel, 'btn pri'), p.repo && ext(p.repo, 'GitHub repository', p.demo ? 'btn' : 'btn pri'),
-        p.post && ext(p.post, 'Write-up'), p.extra && ext(p.extra[1], p.extra[0])),
+        p.post && ext(p.post, 'Write-up'), p.extra && view(p.extra[1], p.extra[0], 'btn')),
       !p.repo && el('p', { class: 'note' }, 'The source for this one is not in a public repository.'),
       el('div', { class: 'pager' }, go('project/' + prev.key, '← ' + prev.name, 'link'), go('project/' + next.key, next.name + ' →', 'link')),
     ],

@@ -2,11 +2,13 @@
 import * as D from './data.js';
 import { buildWorld } from './world.js';
 import { createScene } from './scene.js';
-import { panelFor, el, cube, art, chip } from './panels.js';
+import { panelFor, el, cube, art, chip, handlers } from './panels.js';
+import { createViewer } from './viewer.js';
+import { createMusic, TRACKS } from './music.js';
 import { createShell } from './shell.js';
 
 const $ = s => document.querySelector(s);
-const body = document.body, hero = $('#hero'), panel = $('#panel'), rail = $('#rail'), shellEl = $('#shell'), pinsEl = $('#pins'), lb = $('#lb');
+const body = document.body, hero = $('#hero'), panel = $('#panel'), rail = $('#rail'), shellEl = $('#shell'), pinsEl = $('#pins');
 const PLACE = Object.fromEntries(D.PLACES.map(p => [p.id, p])), PROJ = Object.fromEntries(D.PROJECTS.map(p => [p.key, p]));
 const DOCK_COL = { home: '#e9dcc3', about: '#c79a63', skills: '#d9763c', projects: '#b48cff', journey: '#f2c14e', education: '#6f8fc9', contact: '#e0655a' };
 let scene = null, lastWorldHash = '', shell = null, current = { view: 'home' };
@@ -31,12 +33,32 @@ const railList = $('#rail-list');
 D.PROJECTS.forEach((p, i) => railList.append(el('a', { class: 'pcard', href: '#project/' + p.key, onmouseenter: () => scene && scene.light(p.key), onmouseleave: () => scene && scene.light(null), onfocus: () => scene && scene.light(p.key), onblur: () => scene && scene.light(null) },
   art(p.key, 7), el('span', { class: 'pc-t' }, el('small', {}, String(i + 1).padStart(2, '0')), el('b', {}, p.name), chip(p.track)))));
 
-function lightbox(src, title) {
-  $('#lb-img').src = src; $('#lb-img').alt = 'Certificate: ' + title; $('#lb-title').textContent = title;
-  lb.showModal ? lb.showModal() : window.open(src, '_blank', 'noopener');
-}
-$('#lb-close').onclick = () => lb.close();
-lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+// ---------- certificates open inside the site ----------
+const viewer = createViewer($('#viewer'), D.CERTIFICATES);
+handlers.cert = (id, from) => viewer.open(id, from);
+
+// ---------- music ----------
+const player = $('#player'), musicBtn = $('#m-music'), vol = $('#pl-vol');
+const music = createMusic(st => {
+  const t = TRACKS[st.index];
+  $('#pl-name').textContent = t.name; $('#pl-mood').textContent = st.supported ? t.mood + (st.playing ? ' · playing' : st.wanted ? ' · tap play to resume' : ' · paused') : 'Audio is not available in this browser';
+  $('#pl-play').textContent = st.playing ? '❚❚' : '▶'; $('#pl-play').setAttribute('aria-label', st.playing ? 'Pause music' : 'Play music');
+  $('#pl-mute').textContent = st.muted ? 'Muted' : 'Mute'; $('#pl-mute').setAttribute('aria-pressed', String(st.muted));
+  vol.value = Math.round(st.volume * 100); musicBtn.classList.toggle('playing', st.playing);
+  player.querySelectorAll('.pl-list button').forEach((b, i) => b.toggleAttribute('aria-current', i === st.index));
+});
+window.devos = { music, viewer }; // handy for debugging from the console
+const plList = player.querySelector('.pl-list');
+TRACKS.forEach((t, i) => plList.append(el('li', {}, el('button', { type: 'button', onclick: () => music.select(i) }, el('b', {}, String(i + 1).padStart(2, '0')), el('span', {}, t.name), el('small', {}, t.mood)))));
+const showPlayer = on => { player.hidden = !on; musicBtn.setAttribute('aria-expanded', String(on)); };
+musicBtn.onclick = () => showPlayer(player.hidden);
+$('#pl-close').onclick = () => { showPlayer(false); musicBtn.focus(); };
+$('#pl-play').onclick = () => music.toggle(); $('#pl-next').onclick = () => music.next(); $('#pl-prev').onclick = () => music.prev(); $('#pl-mute').onclick = () => music.mute();
+vol.oninput = () => music.volume(vol.value / 100);
+music.volume(music.state.volume);
+// music that was playing earlier in this visit picks up again on the first tap or key press after a reload
+if (music.state.wanted) { const again = e => { removeEventListener('pointerdown', again); removeEventListener('keydown', again); if (music.state.wanted && !(e.target.closest && e.target.closest('#player'))) music.play(); }; addEventListener('pointerdown', again); addEventListener('keydown', again); }
+addEventListener('pointerdown', e => { if (!player.hidden && !e.target.closest('#player, #m-music')) showPlayer(false); });
 
 // ---------- routing ----------
 const nav = route => { if (location.hash.replace(/^#/, '') === route) apply(); else location.hash = route; };
@@ -68,7 +90,7 @@ function apply(instant) {
   Object.entries(pins).forEach(([id, b]) => b.classList.toggle('on', id === (current.key || v)));
 
   if (mode === 'panel' && !isShell) {
-    const p = panelFor(v, current.key, { lightbox });
+    const p = panelFor(v, current.key, {});
     $('#p-kicker').textContent = p.kicker; $('#p-title').textContent = p.title;
     const back = $('#p-back'); back.href = '#' + (p.back || ''); back.textContent = p.back ? '← All projects' : '← World';
     $('#p-close').href = '#' + (p.back || '');
@@ -77,7 +99,7 @@ function apply(instant) {
     if (!instant) $('#p-title').focus({ preventScroll: true });
   } else document.title = isShell ? `Shell · ${D.PROFILE.name}` : mode === 'projects' ? `Projects · ${D.PROFILE.name}` : `${D.PROFILE.name} · ${D.PROFILE.role}`;
 
-  if (isShell) { if (!shell) shell = createShell(shellEl, { go: route => nav(route), close: () => nav(lastWorldHash.replace(/^#/, '')) }); if (matchMedia('(pointer:fine)').matches) shell.focus(); }
+  if (isShell) { if (!shell) shell = createShell(shellEl, { go: route => nav(route), close: () => nav(lastWorldHash.replace(/^#/, '')), cert: id => viewer.open(id) }); if (matchMedia('(pointer:fine)').matches) shell.focus(); }
   if (scene) requestAnimationFrame(() => scene.go(mode === 'home' ? 'home' : mode === 'projects' ? 'isle' : (current.key || v), insets(mode), instant));
 }
 addEventListener('hashchange', () => apply());
@@ -85,7 +107,7 @@ addEventListener('resize', () => apply(true));
 $('#m-world').onclick = () => nav(lastWorldHash.replace(/^#/, ''));
 $('#m-shell').onclick = () => nav('shell');
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !lb.open) { const v = parse().view; if (v === 'shell') nav(lastWorldHash.replace(/^#/, '')); else if (v === 'project') nav('projects'); else if (v !== 'home') nav(''); }
+  if (e.key === 'Escape' && !viewer.isOpen) { if (!player.hidden) return showPlayer(false); const v = parse().view; if (v === 'shell') nav(lastWorldHash.replace(/^#/, '')); else if (v === 'project') nav('projects'); else if (v !== 'home') nav(''); }
   if (e.key === '`' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); nav(parse().view === 'shell' ? lastWorldHash.replace(/^#/, '') : 'shell'); }
 });
 

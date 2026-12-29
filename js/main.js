@@ -135,6 +135,7 @@ function apply(instant) {
   body.dataset.view = isShell ? 'shell' : mode;
   show(hero, mode === 'home' && !isShell); show(rail, mode === 'projects' && !isShell); show(panel, mode === 'panel' && !isShell); show(shellEl, isShell);
   $('#m-world').setAttribute('aria-pressed', String(!isShell)); $('#m-shell').setAttribute('aria-pressed', String(isShell));
+  if ((isShell || mode !== 'home') && !howto.hidden && mobile()) howto.hidden = true; // on a phone the card would cover the section
   const active = v === 'project' ? 'projects' : v;
   dock.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.id === active));
   Object.entries(pins).forEach(([id, b]) => b.classList.toggle('on', id === (current.key || v)));
@@ -183,7 +184,7 @@ function startWorld() {
 function finish() {
   startWorld(); apply(true); body.classList.add('ready'); session.set('devos-intro', '1');
   bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 900);
-  if (dim === '3d' && !local.get('devos-help')) setTimeout(() => { if (parse().view !== 'shell') showHowto(true); }, 1400);
+  if (dim === '3d' && !local.get('devos-help')) setTimeout(() => { if (parse().view === 'home') showHowto(true); }, 1400);
 }
 async function intro() {
   const log = $('#boot-log'), bar = $('#boot-bar'), waiters = new Set(); let skip = false;

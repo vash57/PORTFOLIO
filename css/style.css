@@ -314,3 +314,7 @@ body[data-view="panel"] .pin:not(.on),body[data-view="shell"] .pin{opacity:0;poi
 }
 @media (max-height:560px) and (min-width:860px){.hero .tag,.hint{display:none}}
 .calm *{animation:none!important;transition:none!important}
+@media (max-width:400px){
+  .top{padding-left:10px;padding-right:10px}.brand{gap:7px}.brand svg{width:22px;height:22px}
+  .mode button{padding:7px 7px;font-size:12px}.motion{padding:0 8px}.tools{gap:5px}
+}

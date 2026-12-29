@@ -17,9 +17,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:absolute;left:-999px;z-index:99}.skip:focus{left:12px;top:12px;background:var(--sun);color:#1a1405;padding:8px 12px}
 [inert]{pointer-events:none}
 
-#world{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;opacity:0;transition:opacity .9s}
-.ready #world{opacity:1}
-.no-world #world,.no-world #pins{display:none}
+canvas[hidden]{display:none!important}
+#world,#world3d{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;opacity:0;transition:opacity .9s}
+.ready #world,.ready #world3d{opacity:1}
+.no-world #world,.no-world #world3d,.no-world #pins{display:none}
 .world-error{position:fixed;left:50%;top:84px;transform:translateX(-50%);margin:0;max-width:min(92vw,520px);background:var(--ink);border:1px solid var(--line);padding:12px 16px;z-index:4;font-size:15px}
 
 /* ---------- labels above buildings ---------- */
@@ -201,6 +202,30 @@ body[data-view="panel"] .pin:not(.on),body[data-view="shell"] .pin{opacity:0;poi
 .v-status.err p{color:#ffb4aa}
 @keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-12px)}}
 
+/* ---------- display settings, controls help, guided tour ---------- */
+.display{border-top-color:var(--sun)}.display .kicker{color:var(--sun)}
+#ds-close{width:28px;height:28px;padding:0}
+.ds-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:14.5px}
+.seg{display:flex}
+.seg button{padding:7px 13px;min-width:54px}.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--paper);color:#12162b}
+.seg button:disabled{opacity:.4;cursor:default}
+.seg b{font-weight:400}
+.ds-actions{border-top:1px solid var(--line);padding-top:12px}.ds-actions button{flex:1;padding:8px}
+.howto{position:fixed;right:clamp(12px,3vw,28px);bottom:104px;z-index:7;width:min(290px,calc(100vw - 24px));padding:14px 16px;background:rgba(15,20,40,.96);border:1px solid var(--line);border-top:4px solid var(--grass);box-shadow:0 8px 0 rgba(0,0,0,.3);font-size:14.5px}
+.howto[hidden],.tour[hidden]{display:none}
+.howto>b{font-family:var(--display);font-size:17px}
+.howto ul{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:7px;color:var(--muted)}
+.howto kbd{display:inline-block;min-width:54px;margin-right:8px;padding:2px 6px;border:1px solid var(--line);background:var(--ink2);font-family:var(--mono);font-size:12px;color:var(--paper);text-align:center}
+.howto div{display:flex;gap:8px}
+.howto button,.tour button{flex:1;padding:8px;background:var(--ink2);border:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--paper)}
+.howto button.pri{background:var(--sun);color:#1a1405;border-color:#ffe08a}
+.for-touch{display:none!important}
+@media (pointer:coarse){.for-mouse{display:none!important}.for-touch{display:grid!important}}
+.tour{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;background:rgba(15,20,40,.96);border:1px solid var(--line);border-left:4px solid var(--sun);font-family:var(--mono);font-size:13px;white-space:nowrap;max-width:calc(100vw - 24px)}
+.tour button{flex:none;padding:5px 10px}
+[data-view="shell"] .howto,[data-view="shell"] .tour{display:none}
+
 /* ---------- music player ---------- */
 .music .eq{display:flex;align-items:flex-end;gap:2px;height:13px}
 .music .eq i{width:3px;height:4px;background:var(--dim)}
@@ -261,6 +286,7 @@ body[data-view="panel"] .pin:not(.on),body[data-view="shell"] .pin{opacity:0;poi
   body{font-size:16px}
   .brand span{font-size:15px}.brand i{display:none}
   .motion b{display:none}.motion{padding:0 9px}.tools{gap:6px}
+  .howto{right:12px;bottom:84px}
   .viewer{width:100vw;height:100dvh;border-left:0;border-right:0}
   .viewer>footer{gap:8px;padding:8px}
   .v-title{font-size:15px}

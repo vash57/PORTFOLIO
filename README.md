@@ -43,3 +43,10 @@ Then visit http://localhost:8000.
 - `certs/` holds every certificate as a page image, so each one opens in the in-app viewer (`js/viewer.js`) with zoom, pan, rotate, fit and fullscreen. Nothing opens in a new tab.
 - `js/music.js` synthesises four original ambient tracks with the Web Audio API. There are no audio files, and sound only starts when a visitor presses play.
 - Shell: `certs` lists the certificates, `cert 3` opens one.
+
+## 3D and 2D views
+
+- `js/world3d.js` draws the voxel world in real 3D with plain WebGL (no libraries): baked sunlight, block shadows and corner shading, an orbit camera, WASD movement and click-to-open buildings.
+- `js/scene.js` is the 2D isometric drawing of the same world. It is used when WebGL is not available, and anyone can switch to it from **Display**.
+- **Display** also holds graphics quality (High or Low), the animation switch, the controls card and a guided tour.
+- Places: Spawn House (About), Coding Tower (Skills), Project Island (Projects), Achievement Hall (Journey and certificates), Knowledge Library (Education), Communication Hub (Contact).

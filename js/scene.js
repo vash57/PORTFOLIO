@@ -70,7 +70,7 @@ export function createScene(canvas, world, pins, cb) {
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0014)); }, { passive: false });
-  addEventListener('resize', resize);
+  addEventListener('resize', () => running && resize());
 
   // ---------- pre-made bits for the animated layer ----------
   const glows = {};
@@ -146,7 +146,9 @@ export function createScene(canvas, world, pins, cb) {
     }
   }
 
+  let running = true;
   function loop(now) {
+    if (!running) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) {
       T += dt; const f = 1 - Math.exp(-dt * 4.2);
@@ -161,6 +163,8 @@ export function createScene(canvas, world, pins, cb) {
     go(where, ins, instant) { focus = where; if (ins) inset = ins; snap = !!instant; aim(); },
     light(id) { lit = id; dirty = true; },
     motion(on) { reduce = !on; dirty = true; last = performance.now(); },
+    pause() { running = false; },
+    resume() { const was = running; running = true; last = performance.now(); snap = true; resize(); if (!was) requestAnimationFrame(loop); },
     resize,
   };
 }

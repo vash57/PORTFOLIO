@@ -2,6 +2,7 @@
 import * as D from './data.js';
 import { buildWorld } from './world.js';
 import { createScene } from './scene.js';
+import { createScene3D, webglOK } from './world3d.js';
 import { panelFor, el, cube, art, chip, handlers } from './panels.js';
 import { createViewer } from './viewer.js';
 import { createMusic, TRACKS } from './music.js';
@@ -11,7 +12,8 @@ const $ = s => document.querySelector(s);
 const body = document.body, hero = $('#hero'), panel = $('#panel'), rail = $('#rail'), shellEl = $('#shell'), pinsEl = $('#pins');
 const PLACE = Object.fromEntries(D.PLACES.map(p => [p.id, p])), PROJ = Object.fromEntries(D.PROJECTS.map(p => [p.key, p]));
 const DOCK_COL = { home: '#e9dcc3', about: '#c79a63', skills: '#d9763c', projects: '#b48cff', journey: '#f2c14e', education: '#6f8fc9', contact: '#e0655a' };
-let scene = null, lastWorldHash = '', shell = null, current = { view: 'home' };
+const scenes = {};
+let scene = null, world = null, dim = null, can3d = true, lastWorldHash = '', shell = null, current = { view: 'home' };
 
 // ---------- static UI ----------
 $('#hero-role').textContent = D.PROFILE.role;
@@ -47,7 +49,7 @@ const music = createMusic(st => {
   vol.value = Math.round(st.volume * 100); musicBtn.classList.toggle('playing', st.playing);
   player.querySelectorAll('.pl-list button').forEach((b, i) => b.toggleAttribute('aria-current', i === st.index));
 });
-window.devos = { music, viewer }; // handy for debugging from the console
+window.devos = { music, viewer, get scene() { return scene; } }; // handy for debugging from the console
 const plList = player.querySelector('.pl-list');
 TRACKS.forEach((t, i) => plList.append(el('li', {}, el('button', { type: 'button', onclick: () => music.select(i) }, el('b', {}, String(i + 1).padStart(2, '0')), el('span', {}, t.name), el('small', {}, t.mood)))));
 const showPlayer = on => { player.hidden = !on; musicBtn.setAttribute('aria-expanded', String(on)); };
@@ -58,7 +60,55 @@ vol.oninput = () => music.volume(vol.value / 100);
 music.volume(music.state.volume);
 // music that was playing earlier in this visit picks up again on the first tap or key press after a reload
 if (music.state.wanted) { const again = e => { removeEventListener('pointerdown', again); removeEventListener('keydown', again); if (music.state.wanted && !(e.target.closest && e.target.closest('#player'))) music.play(); }; addEventListener('pointerdown', again); addEventListener('keydown', again); }
-addEventListener('pointerdown', e => { if (!player.hidden && !e.target.closest('#player, #m-music')) showPlayer(false); });
+addEventListener('pointerdown', e => { if (!player.hidden && !e.target.closest('#player, #m-music')) showPlayer(false); if (!display.hidden && !e.target.closest('#display, #m-display')) showDisplay(false); });
+
+// ---------- display settings: 3D or 2D, graphics quality ----------
+const local = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const display = $('#display'), displayBtn = $('#m-display');
+const showDisplay = on => { display.hidden = !on; displayBtn.setAttribute('aria-expanded', String(on)); if (on) showPlayer(false); };
+displayBtn.onclick = () => showDisplay(display.hidden);
+$('#ds-close').onclick = () => { showDisplay(false); displayBtn.focus(); };
+const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || Math.min(screen.width, screen.height) < 500;
+let quality = local.get('devos-quality') || (weak ? 'low' : 'high');
+function syncDisplay() {
+  $('#ds-3d').setAttribute('aria-pressed', String(dim === '3d')); $('#ds-2d').setAttribute('aria-pressed', String(dim === '2d'));
+  $('#ds-3d').disabled = !can3d; $('#ds-note').hidden = can3d;
+  $('#ds-high').setAttribute('aria-pressed', String(quality === 'high')); $('#ds-low').setAttribute('aria-pressed', String(quality === 'low'));
+  $('#ds-high').disabled = $('#ds-low').disabled = dim !== '3d';
+  body.dataset.dim = dim || '';
+}
+const sceneCb = { onPick: id => nav(PROJ[id] ? 'project/' + id : id), onHover: id => Object.entries(pins).forEach(([k, b]) => b.classList.toggle('hot', k === id)),
+  keysOK: e => parse().view !== 'shell' && !viewer.isOpen && !(e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')),
+  onFail: () => { can3d = false; setView('2d'); } };
+// Show the world in 3D when the device can, and fall back to the 2D drawing when it cannot.
+function setView(want) {
+  if (!world) return;
+  let use = want === '3d' && can3d ? '3d' : '2d';
+  if (use === '3d' && !scenes['3d']) { try { $('#world3d').hidden = false; scenes['3d'] = createScene3D($('#world3d'), world, pins, sceneCb, { quality }); } catch (err) { console.warn('3D view unavailable, using 2D.', err); can3d = false; use = '2d'; } }
+  if (use === '2d' && !scenes['2d']) { try { $('#world').hidden = false; scenes['2d'] = createScene($('#world'), world, pins, sceneCb); } catch (err) { console.error(err); body.classList.add('no-world'); $('#world-error').hidden = false; } }
+  for (const k of ['2d', '3d']) { const c = $(k === '3d' ? '#world3d' : '#world'); c.hidden = k !== use; if (scenes[k]) scenes[k][k === use ? 'resume' : 'pause'](); }
+  scene = scenes[use] || null; dim = use; syncDisplay(); apply(true);
+}
+$('#ds-3d').onclick = () => { local.set('devos-view', '3d'); setView('3d'); };
+$('#ds-2d').onclick = () => { local.set('devos-view', '2d'); setView('2d'); };
+const setQuality = q => { quality = q; local.set('devos-quality', q); if (scenes['3d']) scenes['3d'].quality(q); syncDisplay(); };
+$('#ds-high').onclick = () => setQuality('high'); $('#ds-low').onclick = () => setQuality('low');
+
+// ---------- first-visit controls card and the guided tour ----------
+const howto = $('#howto'), tourEl = $('#tour');
+const showHowto = on => { howto.hidden = !on; if (!on) local.set('devos-help', '1'); };
+$('#ht-ok').onclick = () => showHowto(false);
+$('#ds-help').onclick = () => { showDisplay(false); showHowto(true); };
+let tourTimer = null, tourAt = 0, tourHash = null;
+function stopTour(goHome) { clearTimeout(tourTimer); tourTimer = null; tourHash = null; tourEl.hidden = true; if (goHome) nav(''); }
+function tourStep() {
+  if (tourAt >= D.PLACES.length) return stopTour(true);
+  const p = D.PLACES[tourAt++]; tourHash = '#' + p.id; nav(p.id);
+  $('#tour-text').textContent = `Guided tour · ${p.building} (${tourAt}/${D.PLACES.length})`;
+  tourTimer = setTimeout(tourStep, 6500);
+}
+const startTour = () => { stopTour(); showHowto(false); showDisplay(false); tourAt = 0; tourEl.hidden = false; tourStep(); };
+$('#ht-tour').onclick = startTour; $('#ds-tour').onclick = startTour; $('#tour-stop').onclick = () => stopTour(false);
 
 // ---------- routing ----------
 const nav = route => { if (location.hash.replace(/^#/, '') === route) apply(); else location.hash = route; };
@@ -102,12 +152,12 @@ function apply(instant) {
   if (isShell) { if (!shell) shell = createShell(shellEl, { go: route => nav(route), close: () => nav(lastWorldHash.replace(/^#/, '')), cert: id => viewer.open(id) }); if (matchMedia('(pointer:fine)').matches) shell.focus(); }
   if (scene) requestAnimationFrame(() => scene.go(mode === 'home' ? 'home' : mode === 'projects' ? 'isle' : (current.key || v), insets(mode), instant));
 }
-addEventListener('hashchange', () => apply());
+addEventListener('hashchange', () => { if (tourTimer && location.hash !== tourHash) stopTour(false); apply(); });
 addEventListener('resize', () => apply(true));
 $('#m-world').onclick = () => nav(lastWorldHash.replace(/^#/, ''));
 $('#m-shell').onclick = () => nav('shell');
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !viewer.isOpen) { if (!player.hidden) return showPlayer(false); const v = parse().view; if (v === 'shell') nav(lastWorldHash.replace(/^#/, '')); else if (v === 'project') nav('projects'); else if (v !== 'home') nav(''); }
+  if (e.key === 'Escape' && !viewer.isOpen) { if (!player.hidden) return showPlayer(false); if (!display.hidden) return showDisplay(false); if (tourTimer) return stopTour(false); const v = parse().view; if (v === 'shell') nav(lastWorldHash.replace(/^#/, '')); else if (v === 'project') nav('projects'); else if (v !== 'home') nav(''); }
   if (e.key === '`' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); nav(parse().view === 'shell' ? lastWorldHash.replace(/^#/, '') : 'shell'); }
 });
 
@@ -116,7 +166,7 @@ const bootEl = $('#loader'), root = document.documentElement, calm = () => root.
 // Animation follows the device's reduced-motion setting by default; the visitor can override it either way.
 const motionBtn = $('#m-motion');
 const syncMotion = () => { motionBtn.setAttribute('aria-pressed', String(!calm())); motionBtn.querySelector('b').textContent = calm() ? 'Motion off' : 'Motion on'; };
-motionBtn.onclick = () => { const on = calm(); root.classList.toggle('calm', !on); try { localStorage.setItem('devos-motion', on ? 'on' : 'off'); } catch (e) { /* private mode */ } if (scene) scene.motion(on); syncMotion(); };
+motionBtn.onclick = () => { const on = calm(); root.classList.toggle('calm', !on); try { localStorage.setItem('devos-motion', on ? 'on' : 'off'); } catch (e) { /* private mode */ } Object.values(scenes).forEach(sc => sc.motion(on)); syncMotion(); };
 syncMotion();
 const session = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 let audio = null, started = false;
@@ -126,14 +176,14 @@ function beep(freq, dur = 0.05, vol = 0.035) { // tiny square-wave tick; silent 
 }
 function startWorld() {
   if (started) return; started = true;
-  try {
-    const world = buildWorld();
-    scene = createScene($('#world'), world, pins, { onPick: id => nav(PROJ[id] ? 'project/' + id : id), onHover: id => Object.entries(pins).forEach(([k, b]) => b.classList.toggle('hot', k === id)) });
-  } catch (err) { console.error(err); body.classList.add('no-world'); $('#world-error').hidden = false; }
+  try { world = buildWorld(); } catch (err) { console.error(err); body.classList.add('no-world'); $('#world-error').hidden = false; return; }
+  can3d = webglOK();
+  setView(local.get('devos-view') === '2d' ? '2d' : '3d');
 }
 function finish() {
   startWorld(); apply(true); body.classList.add('ready'); session.set('devos-intro', '1');
   bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 900);
+  if (dim === '3d' && !local.get('devos-help')) setTimeout(() => { if (parse().view !== 'shell') showHowto(true); }, 1400);
 }
 async function intro() {
   const log = $('#boot-log'), bar = $('#boot-bar'), waiters = new Set(); let skip = false;

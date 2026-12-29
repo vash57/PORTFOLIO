@@ -37,7 +37,8 @@ export function createViewer(dlg, CERTS) {
     page = 0; load();
   }
   function close() { if (document.fullscreenElement) document.exitFullscreen(); if (dlg.open && dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  dlg.addEventListener('close', () => { img.removeAttribute('src'); if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true }); });
+  dlg.addEventListener('close', () => { if (dlg.open) return; // already reopened on another certificate
+    img.removeAttribute('src'); if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true }); });
 
   q('.v-close').onclick = close;
   q('.v-in').onclick = () => setZoom(zoom * 1.4, true);

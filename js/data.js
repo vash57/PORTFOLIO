@@ -155,10 +155,10 @@ export const NOTES = [
 
 // Places on the home island. `id` matches world.js.
 export const PLACES = [
-  { id: 'about', label: 'About', building: 'The cabin', hint: 'Who I am' },
-  { id: 'skills', label: 'Skills', building: 'The workshop', hint: 'My inventory' },
-  { id: 'projects', label: 'Projects', building: 'Project Isle', hint: '11 builds' },
-  { id: 'journey', label: 'Journey', building: 'The monument', hint: 'Wins & work' },
-  { id: 'education', label: 'Education', building: 'The academy', hint: 'Where I studied' },
-  { id: 'contact', label: 'Contact', building: 'The lighthouse', hint: 'Say hello' },
+  { id: 'about', label: 'About', building: 'Spawn House', hint: 'Who I am' },
+  { id: 'skills', label: 'Skills', building: 'Coding Tower', hint: 'My inventory' },
+  { id: 'projects', label: 'Projects', building: 'Project Island', hint: '11 builds' },
+  { id: 'journey', label: 'Journey', building: 'Achievement Hall', hint: 'Wins & work' },
+  { id: 'education', label: 'Education', building: 'Knowledge Library', hint: 'Where I studied' },
+  { id: 'contact', label: 'Contact', building: 'Communication Hub', hint: 'Say hello' },
 ];

@@ -61,13 +61,16 @@ export const BUILD = {
     b(-2, -1, 5, -2, -1, 8, C.stone[0]);
     fx.smoke = [cx - 1.5, cy - 0.5, z + 9.3];
   },
-  skills(g, cx, cy, z, t) { // the workshop
+  skills(g, cx, cy, z, t) { // the Coding Tower: a workshop with a tower of lit screens
     const { b, s } = at(g, cx, cy, z, t);
     b(-3, -2, 0, 2, 2, 0, C.stoneD); b(-3, -2, 1, 2, -2, 4, C.brick); b(-3, -2, 1, -3, 2, 4, C.brick);
     b(2, 2, 1, 2, 2, 4, C.log); b(2, -2, 1, 2, -2, 4, C.log); b(-3, 2, 1, -3, 2, 4, C.log);
     b(-3, -2, 5, 2, 2, 5, C.wood); b(-2, -1, 6, 1, 1, 6, C.log);
     s(-2, -1, 1, C.fire, 2); s(-2, -1, 2, C.stoneD); s(0, 1, 1, C.dark); s(1, -1, 1, C.crate); s(1, -1, 2, C.gold);
     s(-2, 2, 1, 0x4d8fd1); s(-1, 2, 1, 0xe8c63a); s(-2, 2, 2, 0xd9763c); s(1, 2, 1, 0x6dbb5a);
+    b(-3, -2, 6, -1, 0, 11, C.brick); b(-3, -2, 12, -1, 0, 12, C.stoneD); b(-3, -2, 13, -3, -2, 13, C.stoneD); s(-1, 0, 13, C.stoneD); s(-3, 0, 13, C.stoneD); s(-1, -2, 13, C.stoneD);
+    s(-2, -1, 13, C.dark); s(-2, -1, 14, C.cyan, 1);
+    s(-1, -1, 8, C.screen, 1); s(-1, -1, 10, C.screen, 1); s(-2, 0, 7, C.screen, 1); s(-2, 0, 9, C.screen, 1); s(-2, 0, 11, C.cyan, 1);
   },
   projects(g, cx, cy, z, t, fx) { // the gate to Project Isle
     const { b, s } = at(g, cx, cy, z, t);

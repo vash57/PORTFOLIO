@@ -19,7 +19,8 @@
 <body data-view="home">
 <a class="skip" href="#dock">Skip to navigation</a>
 
-<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="world" aria-hidden="true" hidden></canvas>
+<canvas id="world3d" aria-hidden="true" hidden></canvas>
 <div id="pins" aria-label="Places in the world"></div>
 
 <header class="top">
@@ -29,7 +30,7 @@
   </a>
   <div class="tools">
   <button id="m-music" class="motion music" type="button" aria-expanded="false" aria-controls="player" title="Music player"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Music</b></button>
-  <button id="m-motion" class="motion" type="button" aria-pressed="true" title="Turn animation on or off"><span aria-hidden="true">✦</span><b>Motion on</b></button>
+  <button id="m-display" class="motion" type="button" aria-expanded="false" aria-controls="display" title="Display settings: 3D or 2D, graphics, animation"><span aria-hidden="true">✦</span><b>Display</b></button>
   <div class="mode" role="group" aria-label="How to explore">
     <button id="m-world" type="button" aria-pressed="true">World</button>
     <button id="m-shell" type="button" aria-pressed="false"><span aria-hidden="true">&gt;_</span> Shell</button>
@@ -44,14 +45,14 @@
     <p class="role" id="hero-role"></p>
     <p class="tag" id="hero-tag"></p>
     <div class="row">
-      <a class="btn pri" href="#projects">Visit Project Isle</a>
+      <a class="btn pri" href="#projects">Visit Project Island</a>
       <a class="btn" href="#about">Meet Dev</a>
     </div>
     <p class="hint"><span class="hint-a">Click any building</span><span class="hint-b">Tap any building</span>, or use the bar below. Drag to look around.</p>
   </section>
 
   <aside class="rail" id="rail" aria-label="All projects" inert>
-    <div class="rail-h"><h2>Project Isle</h2><p>Eleven builds, one structure each. Pick a building or a card.</p></div>
+    <div class="rail-h"><h2>Project Island</h2><p>Eleven builds, one structure each. Pick a building or a card.</p></div>
     <div class="rail-list" id="rail-list"></div>
   </aside>
 
@@ -96,6 +97,23 @@
     <div class="v-group v-pager" hidden><button class="v-prev" type="button" aria-label="Previous page">‹</button><span class="v-page">1 / 1</span><button class="v-next" type="button" aria-label="Next page">›</button></div>
   </footer>
 </dialog>
+
+<section class="player display" id="display" aria-label="Display settings" hidden>
+  <header><span class="kicker">Display</span><button id="ds-close" type="button" aria-label="Close display settings">✕</button></header>
+  <div class="ds-row"><span>World view</span><div class="seg"><button id="ds-3d" type="button" aria-pressed="false">3D</button><button id="ds-2d" type="button" aria-pressed="false">2D</button></div></div>
+  <p class="pl-note" id="ds-note" hidden>3D is not available on this device, so the 2D view is used.</p>
+  <div class="ds-row"><span>Graphics</span><div class="seg"><button id="ds-high" type="button" aria-pressed="false">High</button><button id="ds-low" type="button" aria-pressed="false">Low</button></div></div>
+  <div class="ds-row"><span>Animation</span><div class="seg"><button id="m-motion" type="button" aria-pressed="true"><b>Motion on</b></button></div></div>
+  <div class="ds-row ds-actions"><button id="ds-help" type="button">Controls</button><button id="ds-tour" type="button">Guided tour</button></div>
+</section>
+
+<aside class="howto" id="howto" aria-label="How to explore" hidden>
+  <b>Explore the world</b>
+  <ul class="for-mouse"><li><kbd>Drag</kbd> look around</li><li><kbd>Scroll</kbd> zoom in and out</li><li><kbd>W A S D</kbd> move, <kbd>Q E</kbd> turn</li><li><kbd>Click</kbd> a building to open it</li></ul>
+  <ul class="for-touch"><li><kbd>Drag</kbd> look around</li><li><kbd>Pinch</kbd> zoom in and out</li><li><kbd>Two fingers</kbd> move</li><li><kbd>Tap</kbd> a building to open it</li></ul>
+  <div><button id="ht-ok" type="button" class="pri">Got it</button><button id="ht-tour" type="button">Take the tour</button></div>
+</aside>
+<div class="tour" id="tour" role="status" hidden><span id="tour-text"></span><button id="tour-stop" type="button">Stop</button></div>
 
 <section class="player" id="player" aria-label="Music player" hidden>
   <header><span class="kicker">DEV.OS radio</span><button id="pl-close" type="button" aria-label="Close music player">✕</button></header>

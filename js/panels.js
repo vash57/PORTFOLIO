@@ -34,7 +34,7 @@ export const chip = t => el('span', { class: 'track', style: `--c:${TRACK_COL[t]
 
 const PANELS = {
   about: () => ({
-    kicker: 'The cabin', title: 'About me',
+    kicker: 'Spawn House', title: 'About me',
     body: [
       art('about'),
       el('p', { class: 'lead' }, D.PROFILE.about[0]),
@@ -45,7 +45,7 @@ const PANELS = {
     ],
   }),
   skills: () => ({
-    kicker: 'The workshop', title: 'Skills inventory',
+    kicker: 'Coding Tower', title: 'Skills inventory',
     body: [
       art('skills'),
       el('p', { class: 'lead' }, 'Every block here is a tool I have used in a real project, not a wish list.'),
@@ -53,7 +53,7 @@ const PANELS = {
     ],
   }),
   journey: () => ({
-    kicker: 'The monument', title: 'Journey so far',
+    kicker: 'Achievement Hall', title: 'Journey so far',
     body: [
       art('journey'),
       el('p', { class: 'lead' }, 'Six podium finishes at inter-college technical events, two internships, and the write-ups along the way.'),
@@ -71,7 +71,7 @@ const PANELS = {
     ],
   }),
   education: () => ({
-    kicker: 'The academy', title: 'Education',
+    kicker: 'Knowledge Library', title: 'Education',
     body: [
       art('education'),
       el('ol', { class: 'time' }, D.EDUCATION.map(e => el('li', {}, el('span', { class: 'score' }, e.score), el('b', {}, e.what), el('small', {}, `${e.where} · ${e.when}`)))),
@@ -85,7 +85,7 @@ const PANELS = {
       setTimeout(() => { copy.textContent = 'Copy address'; }, 1800);
     } }, 'Copy address');
     return {
-      kicker: 'The lighthouse', title: 'Say hello',
+      kicker: 'Communication Hub', title: 'Say hello',
       body: [
         art('contact'),
         el('p', { class: 'lead' }, 'Internships, hackathon teams, freelance builds or just a good problem. Email is the fastest way to reach me.'),

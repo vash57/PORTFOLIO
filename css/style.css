@@ -44,6 +44,13 @@ body[data-view="panel"] .pin:not(.on),body[data-view="shell"] .pin{opacity:0;poi
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .brand svg{width:26px;height:26px}
+.brand i{font-style:normal;font-weight:500;color:var(--muted)}
+.tools{display:flex;align-items:stretch;gap:8px}
+.motion{display:flex;align-items:center;gap:7px;background:rgba(15,20,40,.86);border:1px solid var(--line);padding:0 12px;font-family:var(--mono);font-size:13px;color:var(--paper)}
+.motion b{font-weight:700}
+.motion span{color:var(--sun)}
+.motion[aria-pressed="false"]{color:var(--dim)}.motion[aria-pressed="false"] span{color:var(--dim)}
+.motion:hover{border-color:#5a649a}
 .mode{display:flex;background:rgba(15,20,40,.86);border:1px solid var(--line);padding:3px;gap:3px}
 .mode button{border:0;background:none;padding:7px 13px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
 .mode button:hover{color:var(--paper)}
@@ -175,12 +182,26 @@ dialog::backdrop{background:rgba(5,7,18,.82)}
 dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;font-family:var(--mono);font-size:13px}
 dialog img{display:block;max-width:100%;max-height:78vh;margin:auto}
 dialog button{background:none;border:1px solid var(--line);padding:5px 10px;font-family:var(--mono);font-size:13px}
-.loader{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#0c1130;font-family:var(--pixel);font-size:12px;letter-spacing:1px;color:var(--muted);transition:opacity .6s}
-.loader.gone{opacity:0;pointer-events:none}
-.ld-cube{display:flex;gap:6px;align-items:flex-end;height:34px}
-.ld-cube i{width:14px;height:14px;background:var(--grass);animation:hop .9s infinite}
-.ld-cube i:nth-child(2){background:var(--sun);animation-delay:.15s}.ld-cube i:nth-child(3){background:var(--sky);animation-delay:.3s}
-@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-16px)}}
+.boot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#0a0d22;transition:opacity .6s,transform .9s;animation:bootfail .5s 9s forwards}
+.boot.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+@keyframes bootfail{to{opacity:0;visibility:hidden}}
+.boot-in{width:min(440px,100%)}
+.boot-logo{display:flex;align-items:center;gap:14px;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,58px);line-height:1;letter-spacing:1px}
+.boot-logo svg{width:.9em;height:.9em}
+.boot-logo span{color:var(--sun)}
+.boot-sub{margin:10px 0 30px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.boot-log{height:8.5em;font-family:var(--mono);font-size:14px;line-height:1.7;color:var(--muted)}
+.bl{display:flex;justify-content:space-between;gap:12px;animation:rise .25s both}
+.bl:last-child .bl-t{color:var(--paper)}
+.bl:last-child .bl-t::after{content:"▍";margin-left:2px;color:var(--sun);animation:blink 1s steps(2) infinite}
+.bl-s{color:var(--grass)}
+@keyframes blink{50%{opacity:0}}
+.boot-bar{height:14px;margin:18px 0 22px;border:1px solid var(--line);padding:2px;--p:.06}
+.boot-bar i{display:block;height:100%;width:calc(var(--p)*100%);background:repeating-linear-gradient(90deg,var(--grass) 0 10px,transparent 10px 13px);transition:width .3s ease-out}
+.boot-act{display:flex;gap:10px}
+.boot-act button{background:none;border:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.boot-act button:hover{color:var(--paper);border-color:#5a649a}
+.boot-act button[aria-pressed="true"]{color:var(--sun);border-color:var(--sun)}
 .nojs{position:fixed;inset:0;z-index:30;display:grid;place-content:center;padding:24px;background:#0c1130;text-align:center}
 .nojs h1{font-family:var(--display)}
 
@@ -188,7 +209,8 @@ dialog button{background:none;border:1px solid var(--line);padding:5px 10px;font
 @media (max-width:859px){
   :root{--dock:64px}
   body{font-size:16px}
-  .brand span{font-size:15px}
+  .brand span{font-size:15px}.brand i{display:none}
+  .motion b{display:none}.motion{padding:0 10px}
   .mode button{padding:7px 10px;font-size:12.5px}
   .hero{left:18px;right:18px;top:66px;width:auto;transform:translateY(10px)}
   .hero.open{transform:none}
@@ -212,4 +234,4 @@ dialog button{background:none;border:1px solid var(--line);padding:5px 10px;font
   body[data-view="shell"] .top{display:none}
 }
 @media (max-height:560px) and (min-width:860px){.hero .tag,.hint{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.calm *{animation:none!important;transition:none!important}

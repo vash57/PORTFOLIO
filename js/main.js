@@ -89,17 +89,54 @@ addEventListener('keydown', e => {
   if (e.key === '`' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); nav(parse().view === 'shell' ? lastWorldHash.replace(/^#/, '') : 'shell'); }
 });
 
-// ---------- boot ----------
-function boot() {
+// ---------- boot: the DEV.OS startup ----------
+const bootEl = $('#loader'), root = document.documentElement, calm = () => root.classList.contains('calm');
+// Animation follows the device's reduced-motion setting by default; the visitor can override it either way.
+const motionBtn = $('#m-motion');
+const syncMotion = () => { motionBtn.setAttribute('aria-pressed', String(!calm())); motionBtn.querySelector('b').textContent = calm() ? 'Motion off' : 'Motion on'; };
+motionBtn.onclick = () => { const on = calm(); root.classList.toggle('calm', !on); try { localStorage.setItem('devos-motion', on ? 'on' : 'off'); } catch (e) { /* private mode */ } if (scene) scene.motion(on); syncMotion(); };
+syncMotion();
+const session = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+let audio = null, started = false;
+function beep(freq, dur = 0.05, vol = 0.035) { // tiny square-wave tick; silent unless the visitor turned sound on
+  if (!audio) return;
+  try { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.type = 'square'; o.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur); } catch (e) { /* no audio */ }
+}
+function startWorld() {
+  if (started) return; started = true;
   try {
     const world = buildWorld();
     scene = createScene($('#world'), world, pins, { onPick: id => nav(PROJ[id] ? 'project/' + id : id), onHover: id => Object.entries(pins).forEach(([k, b]) => b.classList.toggle('hot', k === id)) });
-    body.classList.add('ready');
-  } catch (err) {
-    console.error(err); body.classList.add('ready', 'no-world');
-    $('#world-error').hidden = false;
-  }
-  apply(true);
-  $('#loader').classList.add('gone'); setTimeout(() => $('#loader').remove(), 700);
+  } catch (err) { console.error(err); body.classList.add('no-world'); $('#world-error').hidden = false; }
 }
-(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve()).then(() => requestAnimationFrame(boot));
+function finish() {
+  startWorld(); apply(true); body.classList.add('ready'); session.set('devos-intro', '1');
+  bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 900);
+}
+async function intro() {
+  const log = $('#boot-log'), bar = $('#boot-bar'), waiters = new Set(); let skip = false;
+  const wait = ms => new Promise(r => { if (skip) return r(); const done = () => { clearTimeout(t); waiters.delete(done); r(); }, t = setTimeout(done, ms); waiters.add(done); });
+  $('#boot-skip').onclick = () => { skip = true; [...waiters].forEach(f => f()); };
+  const snd = $('#boot-sound');
+  snd.onclick = () => {
+    if (audio) { audio.close(); audio = null; } else { try { audio = new (window.AudioContext || window.webkitAudioContext)(); beep(660, 0.08); } catch (e) { audio = null; } }
+    snd.setAttribute('aria-pressed', String(!!audio)); snd.textContent = 'Sound: ' + (audio ? 'on' : 'off');
+  };
+  if (calm() || session.get('devos-intro')) { bar.style.setProperty('--p', 1); return finish(); } // returning in this session, or reduced motion: no show
+  const LINES = ['Initializing DEV.OS', 'Loading digital environment', 'Preparing workspace', 'Loading developer profile', 'System ready'];
+  log.textContent = '';
+  for (let i = 0; i < LINES.length && !skip; i++) {
+    const text = el('span', { class: 'bl-t' }), status = el('span', { class: 'bl-s' });
+    log.append(el('div', { class: 'bl' }, text, status));
+    for (let j = 3; j < LINES[i].length + 3; j += 3) { text.textContent = LINES[i].slice(0, j); await wait(16); } // typed in small bites so it stays quick
+    beep(i === LINES.length - 1 ? 880 : 440);
+    if (i === 1) { await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); startWorld(); } // the real work happens here, behind its own line
+    status.textContent = i === LINES.length - 1 ? '' : 'ok';
+    bar.style.setProperty('--p', (i + 1) / LINES.length);
+    await wait(i === LINES.length - 1 ? 320 : 110);
+  }
+  if (!skip) beep(1320, 0.12);
+  finish();
+}
+const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
+fontsReady.then(() => intro()).catch(err => { console.error(err); finish(); });

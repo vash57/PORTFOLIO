@@ -4,7 +4,7 @@ import { HOME, ISLE } from './world.js';
 
 export function createScene(canvas, world, pins, cb) {
   const ctx = canvas.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduce = document.documentElement.classList.contains('calm');
   const U = Math.min(innerWidth, innerHeight) < 720 ? 16 : 22;
   const R = render(world.grid, U);
   const W = (x, y, z) => { const p = proj(x, y, z, U); return [p[0] + R.ox, p[1] + R.oy]; };
@@ -160,6 +160,7 @@ export function createScene(canvas, world, pins, cb) {
   return {
     go(where, ins, instant) { focus = where; if (ins) inset = ins; snap = !!instant; aim(); },
     light(id) { lit = id; dirty = true; },
+    motion(on) { reduce = !on; dirty = true; last = performance.now(); },
     resize,
   };
 }
